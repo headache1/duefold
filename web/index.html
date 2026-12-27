@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duefold — Two customers. One call.</title>
+  <meta name="description" content="Offline historical UK payment-practices workbench for supplier renewal checks under a fixed review budget.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="onecall.css">
+  <link rel="stylesheet" href="audit.css">
+</head>
+<body data-view="call">
+  <a class="skip-link" href="#main">Skip to workspace</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M4 5H15V27H4Z"/>
+            <path fill="currentColor" d="M19 5L28 14H19Z"/>
+            <path fill="currentColor" d="M19 18H28V27H19Z"/>
+          </svg>
+          <span class="brand-word">Duefold</span>
+        </a>
+
+        <nav class="view-tabs" role="tablist" aria-label="Workspace views">
+          <button type="button" role="tab" id="tab-call" aria-selected="true" aria-controls="panel-call" tabindex="0">One call</button>
+          <button type="button" role="tab" id="tab-study" aria-selected="false" aria-controls="panel-study" tabindex="-1">Findings</button>
+          <button type="button" role="tab" id="tab-review" aria-selected="false" aria-controls="panel-review" tabindex="-1">Review desk</button>
+          <button type="button" role="tab" id="tab-evidence" aria-selected="false" aria-controls="panel-evidence" tabindex="-1">Backtest</button>
+        </nav>
+      </div>
+
+      <div class="screenings"><button id="watch-film" type="button" aria-label="Watch the 85-second narrated demo">Watch<span> demo</span> · 1:25</button>
+      <button id="brief-open" type="button"><svg viewBox="0 0 14 14" height="13" width="13" aria-hidden="true"><path fill="currentColor" d="M3 1v12l10-6z"/></svg>30s<span> briefing</span></button></div>
+    </div>
+    <div class="original-bar" hidden>
+      <div class="bridge"><span><b>Earlier study</b> &nbsp; Jun 2024 – Jun 2025 · Whole-list rankings · 450 days of follow-up</span>
+        <button id="to-matched" class="textbutton" type="button">Dec 2025 tie study · 350 days →</button></div>
+      <form class="replay-bar" id="replay-controls" aria-label="Replay settings">
+        <div class="control-group">
+          <span class="control-label" id="cut-label">Cut-off</span>
+          <div class="seg-group" id="cut-group" role="radiogroup" aria-labelledby="cut-label"></div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label" id="budget-label">Budget</span>
+          <div class="seg-group" id="budget-group" role="radiogroup" aria-labelledby="budget-label">
+            <label class="seg-option">
+              <input type="radio" name="share" value="0.05">
+              <span>5%</span>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="share" value="0.1" checked>
+              <span>10%</span>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="share" value="0.2">
+              <span>20%</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="button" class="fold-toggle" id="toggle-reveal" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M2.5 3.5H8V12.5H2.5ZM10 3.5L13.5 7H10ZM10 9.5H13.5V12.5H10Z"/>
+          </svg>
+          <span id="toggle-reveal-label">Reveal outcomes</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="standing-strip" id="standing-strip" hidden>
+      <div class="standing-inner">
+        <span class="standing-capacity" id="standing-capacity"></span>
+        <span class="standing-sep" aria-hidden="true">·</span>
+        <span class="standing-note">UK filings · Companies already at 25% late or above are excluded</span>
+        <span class="standing-state" id="standing-state"></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="workspace">
+    <section id="nodata" class="nodata-panel" hidden>
+      <h1>Filing data unavailable</h1>
+      <p>Load <code>report.js</code> before <code>app.js</code> to inspect the historical UK payment-practices replay offline.</p>
+    </section>
+
+    <div id="app" hidden>
+      <section id="panel-call" role="tabpanel" aria-labelledby="tab-call" class="editor"></section>
+      <section id="panel-study" role="tabpanel" aria-labelledby="tab-study" class="editor" hidden></section>
+      <section hidden id="panel-review" class="review-panel" role="tabpanel" aria-labelledby="tab-review">
+        <div class="workbench">
+          <aside class="ledger-pane" aria-label="Customer review ledger">
+            <div class="ledger-head">
+              <div class="search-field">
+                <svg class="search-ico" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+                  <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M10.5 10.5L13.5 13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <label class="sr-only" for="search-input">Search by company name or number</label>
+                <input type="search" id="search-input" placeholder="Company name or number" autocomplete="off" spellcheck="false">
+                <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                    <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="scope-row">
+                <label class="sr-only" for="scope-select">Ranking method or shortlist view</label>
+                <select id="scope-select" class="scope-select">
+                  <optgroup label="Fixed-budget rankings">
+                    <option value="rank">Original blend</option>
+                    <option value="lastRank">Latest late share</option>
+                    <option value="meanRank">Recent average</option>
+                    <option value="trendRank">Recent trend</option>
+                    <option value="logitRank">Logistic regression</option>
+                  </optgroup>
+                  <optgroup label="Compare &amp; browse">
+                    <option value="new">Blend only (vs Latest)</option>
+                    <option value="dropped">Latest only (vs blend)</option>
+                    <option value="all">All eligible companies</option>
+                  </optgroup>
+                </select>
+
+                <div class="quick-diffs" aria-label="Quick disagreement filters">
+                  <button type="button" class="chip-btn" data-quick-scope="new" aria-pressed="false">Blend only</button>
+                  <button type="button" class="chip-btn" data-quick-scope="dropped" aria-pressed="false">Latest only</button>
+                </div>
+              </div>
+
+              <div class="ledger-meta">
+                <span id="ledger-count" class="ledger-count"></span>
+                <span id="ledger-diff-note" class="ledger-diff-note"></span>
+              </div>
+            </div>
+
+            <div class="ledger-cols" aria-hidden="true">
+              <span class="col-rank">#</span>
+              <span class="col-name">Company</span>
+              <span class="col-late">Late</span>
+              <span class="col-days">Avg</span>
+            </div>
+
+            <ol id="queue-list" class="ledger-list" aria-label="Ranked companies"></ol>
+
+            <div class="ledger-foot">
+              <button type="button" class="btn-subtle" id="page-prev">Prev</button>
+              <span id="page-indicator" class="page-indicator"></span>
+              <button type="button" class="btn-subtle" id="page-next">Next</button>
+            </div>
+          </aside>
+
+          <article id="dossier" class="dossier-pane" aria-label="Selected company dossier"></article>
+        </div>
+      </section>
+
+      <section id="panel-evidence" class="evidence-panel" role="tabpanel" aria-labelledby="tab-evidence" hidden></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand-footer" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M4 5H15V27H4Z"/>
+          <path fill="currentColor" d="M19 5L28 14H19Z"/>
+          <path fill="currentColor" d="M19 18H28V27H19Z"/>
+        </svg>
+        <span class="brand-word">Duefold</span>
+      </a>
+      <p class="footer-legal">
+        Historical company-level UK payment-practices exercise. Not a credit rating, investment recommendation, or invoice-level forecast.
+        Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>.
+      </p>
+    </div>
+  </footer>
+
+  <dialog id="cinema" aria-labelledby="film-title">
+    <div class="cinema-head"><strong id="film-title">Duefold · 85-second walkthrough</strong><button id="stop-film" aria-label="Close film" type="button">×</button></div>
+    <video id="walkthrough" controls playsinline preload="none" aria-label="Demo with English narration and open captions" data-film="../media/Duefold.mp4"></video>
+    <details><summary>English transcript · synthetic voice</summary><p>Two customers. Both averaged 16 days to pay. Both missed agreed terms on 20% of payments. You've got time for one call before renewal. Who gets it? Our model picked A. Then A reported 9% late. B rose to 30%. We picked this example to show a miss. Duefold compares companies with the same reported late share. When only one later reached 25%, the model picked it about 69% of the time. But with 337 checks, 94 firms tied for the last 34 places. Right there, the score fell to about 52%. 21 names changed. Four crossings came in. Five went out. Now hold those places fixed. What if we let each model fill them, and compare that with drawing names at random? And what about companies reporting zero, after an earlier crossing? Giving them priority found nine extra cases in December. In June, we lost nine. The follow-up windows differ. Check the original filing. Read the contract and your ledger before changing anyone's terms. Test the model where the list changes.</p></details>
+  </dialog>
+  <script src="report.js"></script>
+  <dialog id="brief" aria-label="Duefold in thirty seconds"></dialog>
+  <script src="ties.js"></script>
+  <script src="diagnostics.js"></script>
+  <script src="app.js"></script>
+  <script src="frontier.js"></script>
+  <script src="audit.js"></script>
+  <script src="onecall.js"></script>
+</body>
+</html>

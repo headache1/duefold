@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.gz binary
+*.zip binary
+*.png binary
+*.mp4 binary
+# Keep the exact bytes recorded in results/locked.json.
+duefold/cohorts.py -text
+duefold/model.py -text

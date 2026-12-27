@@ -1,0 +1,692 @@
+{
+  "choice": "anchor",
+  "cuts": {
+    "2024-06-30": {
+      "brier": {
+        "logit": 0.072825,
+        "model": 0.073143
+      },
+      "budgets": {
+        "10": {
+          "last": {
+            "events": 267,
+            "hits": 98,
+            "missed": 169,
+            "n": 3263,
+            "review_unknown": 35,
+            "reviews": 327,
+            "unknown": 296,
+            "without_crossing": 194
+          },
+          "logit": {
+            "events": 267,
+            "hits": 97,
+            "missed": 170,
+            "n": 3263,
+            "review_unknown": 36,
+            "reviews": 327,
+            "unknown": 296,
+            "without_crossing": 194
+          },
+          "mean": {
+            "events": 267,
+            "hits": 88,
+            "missed": 179,
+            "n": 3263,
+            "review_unknown": 33,
+            "reviews": 327,
+            "unknown": 296,
+            "without_crossing": 206
+          },
+          "model": {
+            "events": 267,
+            "hits": 99,
+            "missed": 168,
+            "n": 3263,
+            "review_unknown": 35,
+            "reviews": 327,
+            "unknown": 296,
+            "without_crossing": 193
+          },
+          "trend": {
+            "events": 267,
+            "hits": 85,
+            "missed": 182,
+            "n": 3263,
+            "review_unknown": 31,
+            "reviews": 327,
+            "unknown": 296,
+            "without_crossing": 211
+          },
+          "unseen": {
+            "events": 267,
+            "hits": 100,
+            "missed": 167,
+            "n": 3263,
+            "review_unknown": 34,
+            "reviews": 327,
+            "unknown": 296,
+            "without_crossing": 193
+          }
+        },
+        "20": {
+          "last": {
+            "events": 267,
+            "hits": 157,
+            "missed": 110,
+            "n": 3263,
+            "review_unknown": 57,
+            "reviews": 653,
+            "unknown": 296,
+            "without_crossing": 439
+          },
+          "logit": {
+            "events": 267,
+            "hits": 165,
+            "missed": 102,
+            "n": 3263,
+            "review_unknown": 65,
+            "reviews": 653,
+            "unknown": 296,
+            "without_crossing": 423
+          },
+          "mean": {
+            "events": 267,
+            "hits": 155,
+            "missed": 112,
+            "n": 3263,
+            "review_unknown": 58,
+            "reviews": 653,
+            "unknown": 296,
+            "without_crossing": 440
+          },
+          "model": {
+            "events": 267,
+            "hits": 156,
+            "missed": 111,
+            "n": 3263,
+            "review_unknown": 57,
+            "reviews": 653,
+            "unknown": 296,
+            "without_crossing": 440
+          },
+          "trend": {
+            "events": 267,
+            "hits": 138,
+            "missed": 129,
+            "n": 3263,
+            "review_unknown": 52,
+            "reviews": 653,
+            "unknown": 296,
+            "without_crossing": 463
+          },
+          "unseen": {
+            "events": 267,
+            "hits": 156,
+            "missed": 111,
+            "n": 3263,
+            "review_unknown": 59,
+            "reviews": 653,
+            "unknown": 296,
+            "without_crossing": 438
+          }
+        },
+        "5": {
+          "last": {
+            "events": 267,
+            "hits": 58,
+            "missed": 209,
+            "n": 3263,
+            "review_unknown": 16,
+            "reviews": 164,
+            "unknown": 296,
+            "without_crossing": 90
+          },
+          "logit": {
+            "events": 267,
+            "hits": 60,
+            "missed": 207,
+            "n": 3263,
+            "review_unknown": 21,
+            "reviews": 164,
+            "unknown": 296,
+            "without_crossing": 83
+          },
+          "mean": {
+            "events": 267,
+            "hits": 46,
+            "missed": 221,
+            "n": 3263,
+            "review_unknown": 15,
+            "reviews": 164,
+            "unknown": 296,
+            "without_crossing": 103
+          },
+          "model": {
+            "events": 267,
+            "hits": 59,
+            "missed": 208,
+            "n": 3263,
+            "review_unknown": 18,
+            "reviews": 164,
+            "unknown": 296,
+            "without_crossing": 87
+          },
+          "trend": {
+            "events": 267,
+            "hits": 45,
+            "missed": 222,
+            "n": 3263,
+            "review_unknown": 15,
+            "reviews": 164,
+            "unknown": 296,
+            "without_crossing": 104
+          },
+          "unseen": {
+            "events": 267,
+            "hits": 58,
+            "missed": 209,
+            "n": 3263,
+            "review_unknown": 21,
+            "reviews": 164,
+            "unknown": 296,
+            "without_crossing": 85
+          }
+        }
+      },
+      "exclusions": {
+        "absent_or_stale": 3323,
+        "already_high": 1926,
+        "short_or_irregular": 787
+      }
+    },
+    "2024-12-31": {
+      "brier": {
+        "logit": 0.076652,
+        "model": 0.078371
+      },
+      "budgets": {
+        "10": {
+          "last": {
+            "events": 279,
+            "hits": 89,
+            "missed": 190,
+            "n": 3298,
+            "review_unknown": 36,
+            "reviews": 330,
+            "unknown": 340,
+            "without_crossing": 205
+          },
+          "logit": {
+            "events": 279,
+            "hits": 101,
+            "missed": 178,
+            "n": 3298,
+            "review_unknown": 31,
+            "reviews": 330,
+            "unknown": 340,
+            "without_crossing": 198
+          },
+          "mean": {
+            "events": 279,
+            "hits": 88,
+            "missed": 191,
+            "n": 3298,
+            "review_unknown": 40,
+            "reviews": 330,
+            "unknown": 340,
+            "without_crossing": 202
+          },
+          "model": {
+            "events": 279,
+            "hits": 90,
+            "missed": 189,
+            "n": 3298,
+            "review_unknown": 35,
+            "reviews": 330,
+            "unknown": 340,
+            "without_crossing": 205
+          },
+          "trend": {
+            "events": 279,
+            "hits": 76,
+            "missed": 203,
+            "n": 3298,
+            "review_unknown": 38,
+            "reviews": 330,
+            "unknown": 340,
+            "without_crossing": 216
+          },
+          "unseen": {
+            "events": 279,
+            "hits": 91,
+            "missed": 188,
+            "n": 3298,
+            "review_unknown": 34,
+            "reviews": 330,
+            "unknown": 340,
+            "without_crossing": 205
+          }
+        },
+        "20": {
+          "last": {
+            "events": 279,
+            "hits": 147,
+            "missed": 132,
+            "n": 3298,
+            "review_unknown": 68,
+            "reviews": 660,
+            "unknown": 340,
+            "without_crossing": 445
+          },
+          "logit": {
+            "events": 279,
+            "hits": 149,
+            "missed": 130,
+            "n": 3298,
+            "review_unknown": 73,
+            "reviews": 660,
+            "unknown": 340,
+            "without_crossing": 438
+          },
+          "mean": {
+            "events": 279,
+            "hits": 148,
+            "missed": 131,
+            "n": 3298,
+            "review_unknown": 76,
+            "reviews": 660,
+            "unknown": 340,
+            "without_crossing": 436
+          },
+          "model": {
+            "events": 279,
+            "hits": 151,
+            "missed": 128,
+            "n": 3298,
+            "review_unknown": 71,
+            "reviews": 660,
+            "unknown": 340,
+            "without_crossing": 438
+          },
+          "trend": {
+            "events": 279,
+            "hits": 131,
+            "missed": 148,
+            "n": 3298,
+            "review_unknown": 77,
+            "reviews": 660,
+            "unknown": 340,
+            "without_crossing": 452
+          },
+          "unseen": {
+            "events": 279,
+            "hits": 149,
+            "missed": 130,
+            "n": 3298,
+            "review_unknown": 72,
+            "reviews": 660,
+            "unknown": 340,
+            "without_crossing": 439
+          }
+        },
+        "5": {
+          "last": {
+            "events": 279,
+            "hits": 52,
+            "missed": 227,
+            "n": 3298,
+            "review_unknown": 20,
+            "reviews": 165,
+            "unknown": 340,
+            "without_crossing": 93
+          },
+          "logit": {
+            "events": 279,
+            "hits": 58,
+            "missed": 221,
+            "n": 3298,
+            "review_unknown": 18,
+            "reviews": 165,
+            "unknown": 340,
+            "without_crossing": 89
+          },
+          "mean": {
+            "events": 279,
+            "hits": 43,
+            "missed": 236,
+            "n": 3298,
+            "review_unknown": 23,
+            "reviews": 165,
+            "unknown": 340,
+            "without_crossing": 99
+          },
+          "model": {
+            "events": 279,
+            "hits": 54,
+            "missed": 225,
+            "n": 3298,
+            "review_unknown": 20,
+            "reviews": 165,
+            "unknown": 340,
+            "without_crossing": 91
+          },
+          "trend": {
+            "events": 279,
+            "hits": 45,
+            "missed": 234,
+            "n": 3298,
+            "review_unknown": 23,
+            "reviews": 165,
+            "unknown": 340,
+            "without_crossing": 97
+          },
+          "unseen": {
+            "events": 279,
+            "hits": 55,
+            "missed": 224,
+            "n": 3298,
+            "review_unknown": 19,
+            "reviews": 165,
+            "unknown": 340,
+            "without_crossing": 91
+          }
+        }
+      },
+      "exclusions": {
+        "absent_or_stale": 3464,
+        "already_high": 1877,
+        "short_or_irregular": 891
+      }
+    },
+    "2025-06-30": {
+      "brier": {
+        "logit": 0.081142,
+        "model": 0.081707
+      },
+      "budgets": {
+        "10": {
+          "last": {
+            "events": 310,
+            "hits": 105,
+            "missed": 205,
+            "n": 3421,
+            "review_unknown": 28,
+            "reviews": 343,
+            "unknown": 320,
+            "without_crossing": 210
+          },
+          "logit": {
+            "events": 310,
+            "hits": 104,
+            "missed": 206,
+            "n": 3421,
+            "review_unknown": 38,
+            "reviews": 343,
+            "unknown": 320,
+            "without_crossing": 201
+          },
+          "mean": {
+            "events": 310,
+            "hits": 91,
+            "missed": 219,
+            "n": 3421,
+            "review_unknown": 38,
+            "reviews": 343,
+            "unknown": 320,
+            "without_crossing": 214
+          },
+          "model": {
+            "events": 310,
+            "hits": 105,
+            "missed": 205,
+            "n": 3421,
+            "review_unknown": 30,
+            "reviews": 343,
+            "unknown": 320,
+            "without_crossing": 208
+          },
+          "trend": {
+            "events": 310,
+            "hits": 88,
+            "missed": 222,
+            "n": 3421,
+            "review_unknown": 26,
+            "reviews": 343,
+            "unknown": 320,
+            "without_crossing": 229
+          },
+          "unseen": {
+            "events": 310,
+            "hits": 105,
+            "missed": 205,
+            "n": 3421,
+            "review_unknown": 28,
+            "reviews": 343,
+            "unknown": 320,
+            "without_crossing": 210
+          }
+        },
+        "20": {
+          "last": {
+            "events": 310,
+            "hits": 165,
+            "missed": 145,
+            "n": 3421,
+            "review_unknown": 55,
+            "reviews": 685,
+            "unknown": 320,
+            "without_crossing": 465
+          },
+          "logit": {
+            "events": 310,
+            "hits": 165,
+            "missed": 145,
+            "n": 3421,
+            "review_unknown": 58,
+            "reviews": 685,
+            "unknown": 320,
+            "without_crossing": 462
+          },
+          "mean": {
+            "events": 310,
+            "hits": 155,
+            "missed": 155,
+            "n": 3421,
+            "review_unknown": 60,
+            "reviews": 685,
+            "unknown": 320,
+            "without_crossing": 470
+          },
+          "model": {
+            "events": 310,
+            "hits": 165,
+            "missed": 145,
+            "n": 3421,
+            "review_unknown": 57,
+            "reviews": 685,
+            "unknown": 320,
+            "without_crossing": 463
+          },
+          "trend": {
+            "events": 310,
+            "hits": 140,
+            "missed": 170,
+            "n": 3421,
+            "review_unknown": 50,
+            "reviews": 685,
+            "unknown": 320,
+            "without_crossing": 495
+          },
+          "unseen": {
+            "events": 310,
+            "hits": 163,
+            "missed": 147,
+            "n": 3421,
+            "review_unknown": 58,
+            "reviews": 685,
+            "unknown": 320,
+            "without_crossing": 464
+          }
+        },
+        "5": {
+          "last": {
+            "events": 310,
+            "hits": 57,
+            "missed": 253,
+            "n": 3421,
+            "review_unknown": 16,
+            "reviews": 172,
+            "unknown": 320,
+            "without_crossing": 99
+          },
+          "logit": {
+            "events": 310,
+            "hits": 61,
+            "missed": 249,
+            "n": 3421,
+            "review_unknown": 17,
+            "reviews": 172,
+            "unknown": 320,
+            "without_crossing": 94
+          },
+          "mean": {
+            "events": 310,
+            "hits": 53,
+            "missed": 257,
+            "n": 3421,
+            "review_unknown": 20,
+            "reviews": 172,
+            "unknown": 320,
+            "without_crossing": 99
+          },
+          "model": {
+            "events": 310,
+            "hits": 58,
+            "missed": 252,
+            "n": 3421,
+            "review_unknown": 11,
+            "reviews": 172,
+            "unknown": 320,
+            "without_crossing": 103
+          },
+          "trend": {
+            "events": 310,
+            "hits": 42,
+            "missed": 268,
+            "n": 3421,
+            "review_unknown": 16,
+            "reviews": 172,
+            "unknown": 320,
+            "without_crossing": 114
+          },
+          "unseen": {
+            "events": 310,
+            "hits": 56,
+            "missed": 254,
+            "n": 3421,
+            "review_unknown": 11,
+            "reviews": 172,
+            "unknown": 320,
+            "without_crossing": 105
+          }
+        }
+      },
+      "exclusions": {
+        "absent_or_stale": 3696,
+        "already_high": 1780,
+        "short_or_irregular": 809
+      }
+    }
+  },
+  "model_vs_last": {
+    "companies": 4239,
+    "delta_hits": 2,
+    "fixed_queue_cluster_interval_pp": [
+      -1.238,
+      1.626
+    ],
+    "recall_gain_pp": 0.234,
+    "unknown_extremes_delta_hits": [
+      -11,
+      16
+    ]
+  },
+  "primary": {
+    "last": {
+      "events": 856,
+      "hits": 292,
+      "missed": 564,
+      "n": 9982,
+      "review_unknown": 99,
+      "reviews": 1000,
+      "unknown": 956,
+      "without_crossing": 609
+    },
+    "logit": {
+      "events": 856,
+      "hits": 302,
+      "missed": 554,
+      "n": 9982,
+      "review_unknown": 105,
+      "reviews": 1000,
+      "unknown": 956,
+      "without_crossing": 593
+    },
+    "mean": {
+      "events": 856,
+      "hits": 267,
+      "missed": 589,
+      "n": 9982,
+      "review_unknown": 111,
+      "reviews": 1000,
+      "unknown": 956,
+      "without_crossing": 622
+    },
+    "model": {
+      "events": 856,
+      "hits": 294,
+      "missed": 562,
+      "n": 9982,
+      "review_unknown": 100,
+      "reviews": 1000,
+      "unknown": 956,
+      "without_crossing": 606
+    },
+    "trend": {
+      "events": 856,
+      "hits": 249,
+      "missed": 607,
+      "n": 9982,
+      "review_unknown": 95,
+      "reviews": 1000,
+      "unknown": 956,
+      "without_crossing": 656
+    },
+    "unseen": {
+      "events": 856,
+      "hits": 296,
+      "missed": 560,
+      "n": 9982,
+      "review_unknown": 96,
+      "reviews": 1000,
+      "unknown": 956,
+      "without_crossing": 608
+    }
+  },
+  "training": {
+    "events": 2897,
+    "n": 21817,
+    "train_closes": [
+      "2018-12-31",
+      "2019-06-30",
+      "2019-12-31",
+      "2020-06-30",
+      "2020-12-31",
+      "2021-06-30",
+      "2021-12-31",
+      "2022-06-30",
+      "2022-12-31"
+    ]
+  }
+}

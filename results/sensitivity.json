@@ -1,0 +1,85 @@
+{
+  "details": {
+    "changed_followup": 3,
+    "events_no_previous_crossing": 392,
+    "last_only": 96,
+    "last_only_hits": 19,
+    "last_only_unknown": 13,
+    "model_only": 96,
+    "model_only_hits": 21,
+    "model_only_unknown": 14,
+    "no_previous_crossing": 7708
+  },
+  "distinct_crossings": 854,
+  "distinct_outcomes": 8992,
+  "methods": {
+    "last": {
+      "distinct_reports_found": 292,
+      "hits_exact_period_outcomes": 292,
+      "hits_no_previous_crossing": 70,
+      "reviews_no_previous_crossing": 297,
+      "unknown_exact_period_outcomes": 100,
+      "unknown_no_previous_crossing": 33
+    },
+    "logit": {
+      "distinct_reports_found": 302,
+      "hits_exact_period_outcomes": 302,
+      "hits_no_previous_crossing": 42,
+      "reviews_no_previous_crossing": 164,
+      "unknown_exact_period_outcomes": 106,
+      "unknown_no_previous_crossing": 18
+    },
+    "mean": {
+      "distinct_reports_found": 267,
+      "hits_exact_period_outcomes": 267,
+      "hits_no_previous_crossing": 0,
+      "reviews_no_previous_crossing": 0,
+      "unknown_exact_period_outcomes": 112,
+      "unknown_no_previous_crossing": 0
+    },
+    "model": {
+      "distinct_reports_found": 294,
+      "hits_exact_period_outcomes": 294,
+      "hits_no_previous_crossing": 58,
+      "reviews_no_previous_crossing": 232,
+      "unknown_exact_period_outcomes": 101,
+      "unknown_no_previous_crossing": 22
+    },
+    "trend": {
+      "distinct_reports_found": 249,
+      "hits_exact_period_outcomes": 249,
+      "hits_no_previous_crossing": 100,
+      "reviews_no_previous_crossing": 507,
+      "unknown_exact_period_outcomes": 95,
+      "unknown_no_previous_crossing": 52
+    }
+  },
+  "simulated_last_quantiles": [
+    288.0,
+    292.0,
+    296.0
+  ],
+  "ties": [
+    {
+      "boundary": 21,
+      "date": "2024-06-30",
+      "slots": 76,
+      "tied": 91,
+      "tied_hits": 21
+    },
+    {
+      "boundary": 21,
+      "date": "2024-12-31",
+      "slots": 74,
+      "tied": 81,
+      "tied_hits": 14
+    },
+    {
+      "boundary": 20,
+      "date": "2025-06-30",
+      "slots": 4,
+      "tied": 89,
+      "tied_hits": 20
+    }
+  ]
+}

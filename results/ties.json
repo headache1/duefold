@@ -1,0 +1,719 @@
+{
+  "as_of": "2025-12-31",
+  "events": 305,
+  "lock": "5e377773ca2eecd95efcdcbcde117ecccd468fcc0956dd763eb9d62088a348de",
+  "n": 3365,
+  "primary": {
+    "by_rate": {
+      "0": {
+        "counts": {
+          "both": 946,
+          "informative": 13156,
+          "neither": 44551,
+          "pairs": 94395,
+          "unknown": 35742
+        },
+        "n": 435,
+        "wins": {
+          "last": 6578.0,
+          "logit": 11097.0,
+          "mean": 11377.5,
+          "model": 11589.0,
+          "pair": 10803.0,
+          "trend": 2462.0
+        }
+      },
+      "1": {
+        "counts": {
+          "both": 10,
+          "informative": 865,
+          "neither": 14878,
+          "pairs": 21945,
+          "unknown": 6192
+        },
+        "n": 210,
+        "wins": {
+          "last": 432.5,
+          "logit": 392.0,
+          "mean": 421.5,
+          "model": 443.0,
+          "pair": 376.0,
+          "trend": 443.0
+        }
+      },
+      "10": {
+        "counts": {
+          "both": 45,
+          "informative": 1140,
+          "neither": 6441,
+          "pairs": 9730,
+          "unknown": 2104
+        },
+        "n": 140,
+        "wins": {
+          "last": 570.0,
+          "logit": 605.0,
+          "mean": 522.5,
+          "model": 562.0,
+          "pair": 609.0,
+          "trend": 589.0
+        }
+      },
+      "11": {
+        "counts": {
+          "both": 21,
+          "informative": 805,
+          "neither": 6555,
+          "pairs": 8911,
+          "unknown": 1530
+        },
+        "n": 134,
+        "wins": {
+          "last": 402.5,
+          "logit": 543.0,
+          "mean": 362.0,
+          "model": 562.0,
+          "pair": 521.0,
+          "trend": 456.5
+        }
+      },
+      "12": {
+        "counts": {
+          "both": 45,
+          "informative": 970,
+          "neither": 4656,
+          "pairs": 6670,
+          "unknown": 999
+        },
+        "n": 116,
+        "wins": {
+          "last": 485.0,
+          "logit": 717.0,
+          "mean": 578.0,
+          "model": 675.0,
+          "pair": 649.0,
+          "trend": 451.0
+        }
+      },
+      "13": {
+        "counts": {
+          "both": 55,
+          "informative": 979,
+          "neither": 3916,
+          "pairs": 6441,
+          "unknown": 1491
+        },
+        "n": 114,
+        "wins": {
+          "last": 489.5,
+          "logit": 580.0,
+          "mean": 495.5,
+          "model": 517.0,
+          "pair": 524.0,
+          "trend": 496.5
+        }
+      },
+      "14": {
+        "counts": {
+          "both": 78,
+          "informative": 1170,
+          "neither": 4005,
+          "pairs": 6441,
+          "unknown": 1188
+        },
+        "n": 114,
+        "wins": {
+          "last": 585.0,
+          "logit": 596.0,
+          "mean": 587.0,
+          "model": 575.0,
+          "pair": 624.0,
+          "trend": 546.0
+        }
+      },
+      "15": {
+        "counts": {
+          "both": 78,
+          "informative": 1040,
+          "neither": 3160,
+          "pairs": 5460,
+          "unknown": 1182
+        },
+        "n": 105,
+        "wins": {
+          "last": 520.0,
+          "logit": 524.0,
+          "mean": 516.5,
+          "model": 565.0,
+          "pair": 510.0,
+          "trend": 485.5
+        }
+      },
+      "16": {
+        "counts": {
+          "both": 28,
+          "informative": 480,
+          "neither": 1770,
+          "pairs": 3486,
+          "unknown": 1208
+        },
+        "n": 84,
+        "wins": {
+          "last": 240.0,
+          "logit": 211.0,
+          "mean": 278.5,
+          "model": 250.0,
+          "pair": 231.0,
+          "trend": 201.0
+        }
+      },
+      "17": {
+        "counts": {
+          "both": 55,
+          "informative": 935,
+          "neither": 3570,
+          "pairs": 5356,
+          "unknown": 796
+        },
+        "n": 104,
+        "wins": {
+          "last": 467.5,
+          "logit": 483.0,
+          "mean": 481.0,
+          "model": 481.0,
+          "pair": 498.0,
+          "trend": 382.5
+        }
+      },
+      "18": {
+        "counts": {
+          "both": 45,
+          "informative": 580,
+          "neither": 1653,
+          "pairs": 2850,
+          "unknown": 572
+        },
+        "n": 76,
+        "wins": {
+          "last": 290.0,
+          "logit": 395.0,
+          "mean": 402.5,
+          "model": 396.0,
+          "pair": 407.0,
+          "trend": 248.5
+        }
+      },
+      "19": {
+        "counts": {
+          "both": 190,
+          "informative": 1260,
+          "neither": 1953,
+          "pairs": 4560,
+          "unknown": 1157
+        },
+        "n": 96,
+        "wins": {
+          "last": 630.0,
+          "logit": 682.0,
+          "mean": 722.0,
+          "model": 760.0,
+          "pair": 700.0,
+          "trend": 720.0
+        }
+      },
+      "2": {
+        "counts": {
+          "both": 0,
+          "informative": 135,
+          "neither": 9045,
+          "pairs": 12403,
+          "unknown": 3223
+        },
+        "n": 158,
+        "wins": {
+          "last": 67.5,
+          "logit": 135.0,
+          "mean": 135.0,
+          "model": 135.0,
+          "pair": 135.0,
+          "trend": 13.5
+        }
+      },
+      "20": {
+        "counts": {
+          "both": 300,
+          "informative": 1500,
+          "neither": 1770,
+          "pairs": 4371,
+          "unknown": 801
+        },
+        "n": 94,
+        "wins": {
+          "last": 750.0,
+          "logit": 769.0,
+          "mean": 768.0,
+          "model": 803.0,
+          "pair": 773.0,
+          "trend": 742.5
+        }
+      },
+      "21": {
+        "counts": {
+          "both": 210,
+          "informative": 1050,
+          "neither": 1225,
+          "pairs": 3160,
+          "unknown": 675
+        },
+        "n": 80,
+        "wins": {
+          "last": 525.0,
+          "logit": 708.0,
+          "mean": 646.5,
+          "model": 681.0,
+          "pair": 695.0,
+          "trend": 413.0
+        }
+      },
+      "22": {
+        "counts": {
+          "both": 105,
+          "informative": 750,
+          "neither": 1225,
+          "pairs": 2850,
+          "unknown": 770
+        },
+        "n": 76,
+        "wins": {
+          "last": 375.0,
+          "logit": 287.0,
+          "mean": 331.5,
+          "model": 287.0,
+          "pair": 305.0,
+          "trend": 439.5
+        }
+      },
+      "23": {
+        "counts": {
+          "both": 190,
+          "informative": 980,
+          "neither": 1176,
+          "pairs": 3160,
+          "unknown": 814
+        },
+        "n": 80,
+        "wins": {
+          "last": 490.0,
+          "logit": 471.0,
+          "mean": 300.0,
+          "model": 430.0,
+          "pair": 411.0,
+          "trend": 532.5
+        }
+      },
+      "24": {
+        "counts": {
+          "both": 171,
+          "informative": 741,
+          "neither": 741,
+          "pairs": 2211,
+          "unknown": 558
+        },
+        "n": 67,
+        "wins": {
+          "last": 370.5,
+          "logit": 365.0,
+          "mean": 378.5,
+          "model": 378.0,
+          "pair": 371.0,
+          "trend": 384.5
+        }
+      },
+      "3": {
+        "counts": {
+          "both": 21,
+          "informative": 1043,
+          "neither": 11026,
+          "pairs": 13530,
+          "unknown": 1440
+        },
+        "n": 165,
+        "wins": {
+          "last": 521.5,
+          "logit": 818.0,
+          "mean": 709.5,
+          "model": 768.0,
+          "pair": 857.0,
+          "trend": 454.0
+        }
+      },
+      "4": {
+        "counts": {
+          "both": 10,
+          "informative": 705,
+          "neither": 9870,
+          "pairs": 12880,
+          "unknown": 2295
+        },
+        "n": 161,
+        "wins": {
+          "last": 352.5,
+          "logit": 517.0,
+          "mean": 490.5,
+          "model": 548.0,
+          "pair": 557.0,
+          "trend": 180.0
+        }
+      },
+      "5": {
+        "counts": {
+          "both": 6,
+          "informative": 524,
+          "neither": 8515,
+          "pairs": 10731,
+          "unknown": 1686
+        },
+        "n": 147,
+        "wins": {
+          "last": 262.0,
+          "logit": 489.0,
+          "mean": 427.5,
+          "model": 469.0,
+          "pair": 476.0,
+          "trend": 78.0
+        }
+      },
+      "6": {
+        "counts": {
+          "both": 15,
+          "informative": 720,
+          "neither": 7140,
+          "pairs": 9730,
+          "unknown": 1855
+        },
+        "n": 140,
+        "wins": {
+          "last": 360.0,
+          "logit": 482.0,
+          "mean": 487.5,
+          "model": 452.0,
+          "pair": 458.0,
+          "trend": 277.0
+        }
+      },
+      "7": {
+        "counts": {
+          "both": 15,
+          "informative": 738,
+          "neither": 7503,
+          "pairs": 11781,
+          "unknown": 3525
+        },
+        "n": 154,
+        "wins": {
+          "last": 369.0,
+          "logit": 498.0,
+          "mean": 525.0,
+          "model": 500.0,
+          "pair": 499.0,
+          "trend": 177.5
+        }
+      },
+      "8": {
+        "counts": {
+          "both": 15,
+          "informative": 774,
+          "neither": 8256,
+          "pairs": 11175,
+          "unknown": 2130
+        },
+        "n": 150,
+        "wins": {
+          "last": 387.0,
+          "logit": 658.0,
+          "mean": 599.5,
+          "model": 639.0,
+          "pair": 661.0,
+          "trend": 227.0
+        }
+      },
+      "9": {
+        "counts": {
+          "both": 28,
+          "informative": 1040,
+          "neither": 8385,
+          "pairs": 13530,
+          "unknown": 4077
+        },
+        "n": 165,
+        "wins": {
+          "last": 520.0,
+          "logit": 696.0,
+          "mean": 687.0,
+          "model": 734.0,
+          "pair": 708.0,
+          "trend": 360.5
+        }
+      }
+    },
+    "counts": {
+      "both": 2682,
+      "informative": 34080,
+      "neither": 172985,
+      "pairs": 287757,
+      "unknown": 78010
+    },
+    "delta_pp": {
+      "logit": {
+        "estimate": -1.056,
+        "interval": [
+          -2.078,
+          -0.073
+        ]
+      },
+      "mean": {
+        "estimate": 0.374,
+        "interval": [
+          -2.126,
+          2.975
+        ]
+      },
+      "model": {
+        "estimate": -2.468,
+        "interval": [
+          -4.326,
+          -0.624
+        ]
+      }
+    },
+    "direction": {
+      "both": 735,
+      "improving_only": 4330,
+      "neither": 39608,
+      "unknown": 14054,
+      "worsening_only": 3479
+    },
+    "interval": [
+      64.546,
+      72.516
+    ],
+    "percent": {
+      "last": 50.0,
+      "logit": 69.595,
+      "mean": 68.165,
+      "model": 71.006,
+      "pair": 68.539,
+      "trend": 34.51
+    },
+    "wins": {
+      "last": 17040.0,
+      "logit": 23718.0,
+      "mean": 23230.5,
+      "model": 24199.0,
+      "pair": 23358.0,
+      "trend": 11761.0
+    }
+  },
+  "queue": {
+    "10": {
+      "added": {
+        "below": 15,
+        "hits": 4,
+        "unknown": 2
+      },
+      "boundary": 20,
+      "methods": {
+        "last": {
+          "below": 208,
+          "hits": 86,
+          "unknown": 43
+        },
+        "logit": {
+          "below": 203,
+          "hits": 90,
+          "unknown": 44
+        },
+        "mean": {
+          "below": 206,
+          "hits": 91,
+          "unknown": 40
+        },
+        "model": {
+          "below": 205,
+          "hits": 87,
+          "unknown": 45
+        },
+        "pair": {
+          "below": 208,
+          "hits": 85,
+          "unknown": 44
+        },
+        "trend": {
+          "below": 208,
+          "hits": 82,
+          "unknown": 47
+        }
+      },
+      "random_tie_hits": 84.043,
+      "removed": {
+        "below": 15,
+        "hits": 5,
+        "unknown": 1
+      },
+      "reviews": 337,
+      "slots": 34,
+      "swaps": 21,
+      "tie_hits": 25,
+      "tied": 94,
+      "unknown_bounds": [
+        -2,
+        1
+      ]
+    },
+    "20": {
+      "added": {
+        "below": 0,
+        "hits": 0,
+        "unknown": 0
+      },
+      "boundary": 17,
+      "methods": {
+        "last": {
+          "below": 454,
+          "hits": 141,
+          "unknown": 78
+        },
+        "logit": {
+          "below": 436,
+          "hits": 150,
+          "unknown": 87
+        },
+        "mean": {
+          "below": 440,
+          "hits": 152,
+          "unknown": 81
+        },
+        "model": {
+          "below": 448,
+          "hits": 143,
+          "unknown": 82
+        },
+        "pair": {
+          "below": 454,
+          "hits": 141,
+          "unknown": 78
+        },
+        "trend": {
+          "below": 462,
+          "hits": 128,
+          "unknown": 83
+        }
+      },
+      "random_tie_hits": 141.0,
+      "removed": {
+        "below": 0,
+        "hits": 0,
+        "unknown": 0
+      },
+      "reviews": 673,
+      "slots": 104,
+      "swaps": 0,
+      "tie_hits": 11,
+      "tied": 104,
+      "unknown_bounds": [
+        0,
+        0
+      ]
+    },
+    "5": {
+      "added": {
+        "below": 8,
+        "hits": 2,
+        "unknown": 1
+      },
+      "boundary": 22,
+      "methods": {
+        "last": {
+          "below": 105,
+          "hits": 41,
+          "unknown": 23
+        },
+        "logit": {
+          "below": 101,
+          "hits": 46,
+          "unknown": 22
+        },
+        "mean": {
+          "below": 95,
+          "hits": 54,
+          "unknown": 20
+        },
+        "model": {
+          "below": 106,
+          "hits": 41,
+          "unknown": 22
+        },
+        "pair": {
+          "below": 106,
+          "hits": 41,
+          "unknown": 22
+        },
+        "trend": {
+          "below": 99,
+          "hits": 47,
+          "unknown": 23
+        }
+      },
+      "random_tie_hits": 43.342,
+      "removed": {
+        "below": 7,
+        "hits": 2,
+        "unknown": 2
+      },
+      "reviews": 169,
+      "slots": 22,
+      "swaps": 11,
+      "tie_hits": 15,
+      "tied": 76,
+      "unknown_bounds": [
+        -2,
+        1
+      ]
+    }
+  },
+  "sensitivity": {
+    "day330": {
+      "last": 50.0,
+      "logit": 69.475,
+      "mean": 68.222,
+      "model": 70.833,
+      "pair": 68.602,
+      "trend": 34.47
+    },
+    "equal_bands": 63.23,
+    "high": {
+      "last": 50.0,
+      "logit": 52.544,
+      "mean": 51.793,
+      "model": 54.004,
+      "pair": 52.608,
+      "trend": 48.835
+    },
+    "low": {
+      "last": 50.0,
+      "logit": 76.01,
+      "mean": 74.324,
+      "model": 77.403,
+      "pair": 74.532,
+      "trend": 29.121
+    },
+    "tracked330": 2822
+  },
+  "status": {
+    "invalid": 48,
+    "missing": 361,
+    "observed": 2934,
+    "reused": 22
+  },
+  "train_pairs": 23176
+}

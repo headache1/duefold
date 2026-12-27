@@ -1,0 +1,484 @@
+{
+  "capacities": {
+    "last": {
+      "ahead": 0,
+      "behind": 0,
+      "equal": 3365
+    },
+    "logit": {
+      "ahead": 2016,
+      "behind": 478,
+      "equal": 871
+    },
+    "mean": {
+      "ahead": 1950,
+      "behind": 622,
+      "equal": 793
+    },
+    "model": {
+      "ahead": 2057,
+      "behind": 419,
+      "equal": 889
+    },
+    "pair": {
+      "ahead": 1932,
+      "behind": 473,
+      "equal": 960
+    },
+    "trend": {
+      "ahead": 756,
+      "behind": 1690,
+      "equal": 919
+    }
+  },
+  "historical": {
+    "2023-06-30": {
+      "comparisons": {
+        "all": {
+          "delta_pp": 0.516,
+          "interval": [
+            -2.106,
+            3.127
+          ],
+          "n": 21712,
+          "pair": 61.339,
+          "valid": 2000,
+          "varying": 61.855
+        },
+        "boundary": {
+          "delta_pp": 2.659,
+          "interval": [
+            -4.06,
+            9.11
+          ],
+          "n": 1166,
+          "pair": 50.257,
+          "valid": 2000,
+          "varying": 52.916
+        },
+        "high": {
+          "delta_pp": -1.045,
+          "interval": [
+            -3.279,
+            0.98
+          ],
+          "n": 12150,
+          "pair": 58.247,
+          "valid": 2000,
+          "varying": 57.202
+        }
+      },
+      "contrasts": 17624,
+      "cut": {
+        "expected": 81.135802,
+        "k": 298,
+        "limits": [
+          70,
+          77,
+          85,
+          92
+        ],
+        "methods": {
+          "last": {
+            "across": 627,
+            "added": 0,
+            "bounds": [
+              0,
+              0
+            ],
+            "hits": 77,
+            "removed": 0,
+            "swaps": 0,
+            "unknown": 13
+          },
+          "pair": {
+            "across": 589,
+            "added": 9,
+            "bounds": [
+              5,
+              8
+            ],
+            "hits": 83,
+            "removed": 3,
+            "swaps": 21,
+            "unknown": 14
+          },
+          "varying": {
+            "across": 583,
+            "added": 9,
+            "bounds": [
+              3,
+              7
+            ],
+            "hits": 81,
+            "removed": 5,
+            "swaps": 24,
+            "unknown": 15
+          }
+        },
+        "rate": 21,
+        "slots": 41,
+        "tied": 81
+      },
+      "n": 2977,
+      "train_through": "2021-12-31",
+      "unknown": 205
+    },
+    "2023-12-31": {
+      "comparisons": {
+        "all": {
+          "delta_pp": -0.391,
+          "interval": [
+            -2.517,
+            1.921
+          ],
+          "n": 19163,
+          "pair": 62.219,
+          "valid": 2000,
+          "varying": 61.827
+        },
+        "boundary": {
+          "delta_pp": -5.273,
+          "interval": [
+            -15.611,
+            3.826
+          ],
+          "n": 1100,
+          "pair": 54.273,
+          "valid": 2000,
+          "varying": 49.0
+        },
+        "high": {
+          "delta_pp": -0.965,
+          "interval": [
+            -3.328,
+            1.332
+          ],
+          "n": 11083,
+          "pair": 59.704,
+          "valid": 2000,
+          "varying": 58.739
+        }
+      },
+      "contrasts": 20752,
+      "cut": {
+        "expected": 90.902439,
+        "k": 307,
+        "limits": [
+          77,
+          87,
+          94,
+          97
+        ],
+        "methods": {
+          "last": {
+            "across": 500,
+            "added": 0,
+            "bounds": [
+              0,
+              0
+            ],
+            "hits": 89,
+            "removed": 0,
+            "swaps": 0,
+            "unknown": 19
+          },
+          "pair": {
+            "across": 458,
+            "added": 6,
+            "bounds": [
+              -1,
+              4
+            ],
+            "hits": 91,
+            "removed": 4,
+            "swaps": 22,
+            "unknown": 18
+          },
+          "varying": {
+            "across": 458,
+            "added": 6,
+            "bounds": [
+              -1,
+              4
+            ],
+            "hits": 91,
+            "removed": 4,
+            "swaps": 20,
+            "unknown": 18
+          }
+        },
+        "rate": 21,
+        "slots": 57,
+        "tied": 82
+      },
+      "n": 3070,
+      "train_through": "2022-06-30",
+      "unknown": 256
+    }
+  },
+  "lock": "5e377773ca2eecd95efcdcbcde117ecccd468fcc0956dd763eb9d62088a348de",
+  "presets": {
+    "10": {
+      "expected": 84.042553,
+      "k": 337,
+      "limits": [
+        75,
+        80,
+        88,
+        100
+      ],
+      "methods": {
+        "last": {
+          "across": 720,
+          "added": 0,
+          "bounds": [
+            0,
+            0
+          ],
+          "hits": 86,
+          "removed": 0,
+          "swaps": 0,
+          "unknown": 43
+        },
+        "logit": {
+          "across": 717,
+          "added": 5,
+          "bounds": [
+            -1,
+            2
+          ],
+          "hits": 86,
+          "removed": 5,
+          "swaps": 20,
+          "unknown": 44
+        },
+        "mean": {
+          "across": 687,
+          "added": 4,
+          "bounds": [
+            -3,
+            0
+          ],
+          "hits": 84,
+          "removed": 6,
+          "swaps": 22,
+          "unknown": 44
+        },
+        "model": {
+          "across": 700,
+          "added": 4,
+          "bounds": [
+            -2,
+            1
+          ],
+          "hits": 85,
+          "removed": 5,
+          "swaps": 21,
+          "unknown": 44
+        },
+        "pair": {
+          "across": 700,
+          "added": 4,
+          "bounds": [
+            -2,
+            1
+          ],
+          "hits": 85,
+          "removed": 5,
+          "swaps": 21,
+          "unknown": 44
+        },
+        "trend": {
+          "across": 723,
+          "added": 6,
+          "bounds": [
+            -3,
+            2
+          ],
+          "hits": 86,
+          "removed": 6,
+          "swaps": 19,
+          "unknown": 42
+        }
+      },
+      "rate": 20,
+      "slots": 34,
+      "tied": 94
+    },
+    "20": {
+      "expected": 141.0,
+      "k": 673,
+      "limits": [
+        141,
+        141,
+        141,
+        141
+      ],
+      "methods": {
+        "last": {
+          "across": 0,
+          "added": 0,
+          "bounds": [
+            0,
+            0
+          ],
+          "hits": 141,
+          "removed": 0,
+          "swaps": 0,
+          "unknown": 78
+        },
+        "logit": {
+          "across": 0,
+          "added": 0,
+          "bounds": [
+            0,
+            0
+          ],
+          "hits": 141,
+          "removed": 0,
+          "swaps": 0,
+          "unknown": 78
+        },
+        "mean": {
+          "across": 0,
+          "added": 0,
+          "bounds": [
+            0,
+            0
+          ],
+          "hits": 141,
+          "removed": 0,
+          "swaps": 0,
+          "unknown": 78
+        },
+        "model": {
+          "across": 0,
+          "added": 0,
+          "bounds": [
+            0,
+            0
+          ],
+          "hits": 141,
+          "removed": 0,
+          "swaps": 0,
+          "unknown": 78
+        },
+        "pair": {
+          "across": 0,
+          "added": 0,
+          "bounds": [
+            0,
+            0
+          ],
+          "hits": 141,
+          "removed": 0,
+          "swaps": 0,
+          "unknown": 78
+        },
+        "trend": {
+          "across": 0,
+          "added": 0,
+          "bounds": [
+            0,
+            0
+          ],
+          "hits": 141,
+          "removed": 0,
+          "swaps": 0,
+          "unknown": 78
+        }
+      },
+      "rate": 17,
+      "slots": 104,
+      "tied": 104
+    },
+    "5": {
+      "expected": 43.342105,
+      "k": 169,
+      "limits": [
+        39,
+        40,
+        47,
+        54
+      ],
+      "methods": {
+        "last": {
+          "across": 287,
+          "added": 0,
+          "bounds": [
+            0,
+            0
+          ],
+          "hits": 41,
+          "removed": 0,
+          "swaps": 0,
+          "unknown": 23
+        },
+        "logit": {
+          "across": 298,
+          "added": 2,
+          "bounds": [
+            -2,
+            1
+          ],
+          "hits": 41,
+          "removed": 2,
+          "swaps": 13,
+          "unknown": 22
+        },
+        "mean": {
+          "across": 312,
+          "added": 3,
+          "bounds": [
+            0,
+            3
+          ],
+          "hits": 43,
+          "removed": 1,
+          "swaps": 11,
+          "unknown": 22
+        },
+        "model": {
+          "across": 287,
+          "added": 2,
+          "bounds": [
+            -2,
+            2
+          ],
+          "hits": 41,
+          "removed": 2,
+          "swaps": 13,
+          "unknown": 23
+        },
+        "pair": {
+          "across": 298,
+          "added": 2,
+          "bounds": [
+            -2,
+            1
+          ],
+          "hits": 41,
+          "removed": 2,
+          "swaps": 11,
+          "unknown": 22
+        },
+        "trend": {
+          "across": 310,
+          "added": 4,
+          "bounds": [
+            1,
+            7
+          ],
+          "hits": 44,
+          "removed": 1,
+          "swaps": 17,
+          "unknown": 25
+        }
+      },
+      "rate": 22,
+      "slots": 22,
+      "tied": 76
+    }
+  }
+}
