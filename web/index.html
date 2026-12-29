@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Duefold — Two customers. One call.</title>
-  <meta name="description" content="Offline historical UK payment-practices workbench for supplier renewal checks under a fixed review budget.">
+  <meta name="description" content="Use UK payment reports to choose which customer to call before renewing terms. Compare your choice with the model’s and see what happened next.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="onecall.css">
@@ -85,7 +85,7 @@
   <main id="main" class="workspace">
     <section id="nodata" class="nodata-panel" hidden>
       <h1>Filing data unavailable</h1>
-      <p>Load <code>report.js</code> before <code>app.js</code> to inspect the historical UK payment-practices replay offline.</p>
+      <p>Load <code>report.js</code> before <code>app.js</code> to run Duefold offline.</p>
     </section>
 
     <div id="app" hidden>
@@ -126,7 +126,7 @@
                   </optgroup>
                 </select>
 
-                <div class="quick-diffs" aria-label="Quick disagreement filters">
+                <div class="quick-diffs" aria-label="Companies chosen by only one method">
                   <button type="button" class="chip-btn" data-quick-scope="new" aria-pressed="false">Blend only</button>
                   <button type="button" class="chip-btn" data-quick-scope="dropped" aria-pressed="false">Latest only</button>
                 </div>
@@ -154,7 +154,7 @@
             </div>
           </aside>
 
-          <article id="dossier" class="dossier-pane" aria-label="Selected company dossier"></article>
+          <article id="dossier" class="dossier-pane" aria-label="Selected company details"></article>
         </div>
       </section>
 
@@ -173,7 +173,7 @@
         <span class="brand-word">Duefold</span>
       </a>
       <p class="footer-legal">
-        Historical company-level UK payment-practices exercise. Not a credit rating, investment recommendation, or invoice-level forecast.
+        This exercise uses historical UK company reports. It offers no credit rating, investment advice or forecast for an individual invoice.
         Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>.
       </p>
     </div>

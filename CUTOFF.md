@@ -1,23 +1,45 @@
-# A controlled replay of the last places
+# Who gets the last places on the list?
 
-This is a follow-up analysis designed after seeing the original results. It can diagnose a policy and its sensitivity. It cannot select a new winner. The original plan, model, frozen scores and outcomes stay intact.
+With 337 checks, a supplier can review 34 of the 94 companies reporting 20% late. How much can the result change just by choosing different names from those 94?
 
-## Same budget, same authority
+We asked this question after seeing the original results. The audit shows how sensitive a list is to the order we use to break a tie. We kept the original plan, model, scores and outcomes intact. We cannot use this analysis to declare a new winner.
 
-For every integer capacity K from 1 to N on 31 December 2025, first order by latest rate. Suppose A companies are strictly above the cutoff. Keep all A. Draw the last s = K − A from the M firms tied there. Compare fixed hash, frozen pair score, earlier blend, logistic regression, recent mean and trend **only inside these ties**. Resolve equal scores with the same fixed hash. For the four ordinary comparators separately show the original whole-list policy. The pair score was trained within groups and has no validated between-group scale.
+## Give every method the same choice
 
-Count documented crossings and missing outcomes. The incremental change relative to hash can fall by the number of exclusive missing outcomes dropped, or rise by the exclusive missing outcomes added. For H documented crossings among the M, any tie order adds from max(0, s + H − M) through min(s, H). Random order adds a hypergeometric draw with mean sH/M. Calculate its exact, discrete central 95% reference limits. Unknown outcomes use a seat and supply no documented find. These are pointwise random-order limits conditional on this file, without a multiple-testing or future-performance interpretation.
+For 31 December 2025 we tried every list size K from 1 to N, the number of eligible companies. We sorted companies by their latest late payment rate, highest first. We kept all A companies above the cutoff. That left s = K − A places for the M companies tied at the cutoff.
 
-Measure how much of the original pairwise excess over half credit is located inside the decision band. At a capacity where the entire group fits, no tie order can alter membership. Within each band, count the informative comparisons that actually straddle the model's selection. Also tally capacity-by-capacity gains, equality and losses relative to hash. Adjacent budgets share nearly their entire lists. They are neither independent trials nor implied preferences over budgets.
+Six methods filled those places. One used a fixed hash of company numbers. The others used the frozen pair score, the original blend, logistic regression, the recent average or the recent trend. The same hash settled any remaining ties. When the whole group fits, changing the order cannot change the list.
 
-### Exact audit of a selected list
+We also show what happens when the blend, logistic regression, average and trend can rank everyone. We trained the pair model within groups of equal rates. We have no evidence that its scores are comparable across groups.
 
-If the selected list finds x documented crossings inside the tie, the number of equally likely subsets that match or beat it is the sum of C(H, i) × C(M − H, s − i) from i = x through min(H, s), skipping impossible choices. The denominator is C(M, s). The browser uses integer arithmetic for both counts. The displayed percentage is rounded. The [receipt verifier](duefold/receipt.py) recomputes the counts in Python and checks the changed company numbers against an independent full sort. It uses the frozen scores and the same recorded outcomes. The original hash is a consistency check. No secret or digital signature is involved.
+## How much can the total change?
 
-For straddling pairs let p and n count the selected positives and negatives inside the boundary group. Let P and N count their counterparts outside the list within that same group. The count pN + nP excludes every unknown outcome. A model defines its own partition, so this descriptive count is not a fresh accuracy measure.
+We count a documented crossing when a selected company later reports at least 25% of payments late. A missing outcome still uses a place. We count it separately.
 
-## Can the latest percentage change the history weights?
+To compare a method with the fixed order, look at the companies that changed places. For the lower bound, subtract one from the observed difference for each dropped company with a missing outcome. For the upper bound, add one for each newly selected company with a missing outcome. Companies on both lists cancel out.
 
-Use two historical decision dates between the original development and test dates, 30 June and 31 December 2023. They share the snapshot and can share firms or reports with other analyses. These retrospective checks have 450 days of follow-up. They are not fresh confirmatory data.
+Suppose the tied group contains H documented crossings. Filling s places can add as few as max(0, s + H − M) crossings or as many as min(s, H). Drawing uniformly without replacement gives a hypergeometric count with mean sH/M. The shaded band uses the exact central 95% limits of that discrete distribution, plus the crossings already on the list. It describes one budget and these filings. It makes no adjustment for testing many budgets and says nothing about future performance.
 
-At each date train only on earlier decision cohorts with 450 days already elapsed. Compute each training input from reports filed by its own decision. Fit the original mirrored logistic differences and a second model with the **same sampled pairs**, standardisation, seed, C, and no intercept. In the second model append the standardised difference vector multiplied by (latest percentage − 12) / 12. The resulting weights may change linearly across the 0–24 range. No search over knots, penalties or outcomes. Score before resolving each follow-up. Compare all informative ties, the 15–24 band, the 10% cutoff band, and finds and unknowns at that capacity. Resample companies within rates for paired differences in ordering, conditional on the fitted models. Retain both dates and both fits regardless of direction. Never apply the new fit to the December 2025 cohort.
+We counted how often each method found more, as many or fewer crossings than the fixed order. Adjacent budgets share most of their names. These counts cannot tell a supplier which budget to choose, and the comparisons are dependent.
+
+## Check a particular list
+
+If the method finds x documented crossings inside the tie, how many random draws would do at least as well? For each i from x through min(H, s), count the ways to choose i crossings and s − i other companies. Add up C(H, i) × C(M − H, s − i), skipping impossible choices. Divide by C(M, s), the number of ways to fill the places.
+
+The browser counts both quantities with integers and rounds only the displayed percentage. The [Python verifier](duefold/receipt.py) repeats the calculation from the frozen scores and recorded outcomes. It sorts the full list independently to check which company numbers changed. The hash checks consistency. It uses no secret and cannot authenticate the file’s author.
+
+## Which pairs span the cutoff?
+
+We measured how much of the model’s advantage over half credit came from the entire group at the cutoff. Even in that group, two companies may both make the list or both miss it.
+
+To count pairs with one company on each side, let p and n be the selected companies that crossed and stayed below 25%, respectively. Let P and N be the corresponding counts among companies left out of the same group. The number of informative pairs across the cutoff is pN + nP. This excludes all unknown outcomes. Each model determines which pairs span its own cutoff, so the count cannot serve as an independent accuracy test.
+
+## Should payment history carry more weight at some rates?
+
+We also examined 30 June and 31 December 2023, between the original development and test dates. Both checks use the same export with 450 days of follow-up. Companies and reports can overlap with the other analyses, so we treat these results as exploratory.
+
+At each date we trained only on earlier cohorts whose 450 days had elapsed. We used only the reports available at each training decision. Both logistic models used the same sampled pairs, mirrored differences, standardisation, seed and regularisation parameter C. Neither included an intercept.
+
+The second model also included each standardised difference multiplied by (latest percentage − 12) / 12. This lets the weights vary linearly across rates from 0% to 24%. We kept that specification fixed, with no search over knots or penalties.
+
+We scored each model before checking the follow-up reports. We compared rankings across all informative ties, in the 15–24% band and at the cutoff for a 10% budget. At that budget we also counted documented crossings and unknowns. To estimate paired differences in ranking, we resampled companies within each rate group while holding both fitted models fixed. We kept both fits on both dates and left the December 2025 predictions unchanged.

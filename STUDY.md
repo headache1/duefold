@@ -1,8 +1,8 @@
 # Duefold | Research notes and reproducibility
 
-A supplier has time to review 337 customers before renewing payment terms. The supplier starts with the customers who reported the highest share of late payments. That leaves 94 tied for the last 34 places. Can their payment histories help decide whom to call?
+A supplier has time to review 337 customers before renewing payment terms. The 303 customers who reported more than 20% of payments late make the list first. Another 94 reported exactly 20% and tie for the last 34 places. Can their payment histories help decide whom to call?
 
-We compared pairs of customers who reported the same late share. When just one later reported at least 25% of payments late, the model ranked that customer first **68.5%** of the time. Among customers tied for the last places, that figure fell to **51.5%**. A fixed tie order caught 86 such cases in 337 checks. The model caught 85.
+We paired customers who reported the same percentage of late payments. When we knew both outcomes and only one customer later reported at least 25% late, the model ranked that customer first **68.5%** of the time. Among customers tied for the last places, that figure fell to **51.5%**. A fixed tie order caught 86 such cases in 337 checks. The model caught 85.
 
 [Watch the 85-second demo](media/Duefold.mp4) · [Open the replay after extraction](web/index.html) · [Go directly to the cutoff audit](web/index.html#audit) · [Check the audit method](CUTOFF.md)
 
@@ -56,13 +56,13 @@ Each method gets 337 checks. *Found* counts selected companies with a documented
 
 In the original comparison, four methods could rank the whole cohort. After the test, we also let each method fill only the remaining places at the cutoff. The last column shows what happened under that restriction.
 
-At a 10% review budget, **303** companies ranked above the cutoff. Another **94** reported 20% late and tied for the last **34** places. Replacing the fixed order with the pairwise model replaced 21 names on the list. Four documented crossings came in and five went out.
+At a 10% review budget, **303** companies ranked above the cutoff. Another **94** reported 20% late and tied for the last **34** places. Switching from the fixed order to the pairwise model changed 21 names on the list. Four documented crossings came in and five went out.
 
 Some of the companies that changed places had no usable follow-up. Depending on their outcomes, the difference could range from −2 to +1 cases. We cannot conclude that the model made the list worse. A random draw within the tie would find 84.04 crossings on average across the whole list.
 
 At 5% capacity, both the fixed order and the model found 41 cases. At 20%, the list had room for every company tied at the cutoff, so both found 141.
 
-The original blend ranked the most pairs correctly, but the recent average found the most crossings in 337 checks. On pairs, the pairwise model led the recent average by just 0.37 percentage points (95% interval −2.13 to +2.98). These results give no clear reason to favour one method across budgets.
+The original blend ranked the most pairs correctly, but the recent average found the most crossings in 337 checks. Across informative pairs, the pairwise model led the recent average by 0.37 percentage points (95% interval −2.13 to +2.98). These results give no clear reason to favour one method across budgets.
 
 ## What the last 34 places can change
 
@@ -70,7 +70,7 @@ The original blend ranked the most pairs correctly, but the recent average found
 
 The model selected 10 companies that later crossed, 20 that stayed below the threshold and 4 with unknown outcomes. It left out 15 that crossed, 40 that stayed below and 5 with unknown outcomes.
 
-Pair the selected companies that crossed with the unselected ones that stayed below, then count the reverse combination. That gives **10 × 40 + 20 × 15 = 700** pairs. We identified those 700 pairs from the model’s own list, so they cannot serve as an independent test set.
+Each of the 10 selected companies that crossed pairs with 40 unselected companies that stayed below 25%. The other 20 selected companies with known outcomes each pair with 15 unselected companies that crossed. That gives **10 × 40 + 20 × 15 = 700** pairs. We identified those 700 pairs from the model’s own list, so they cannot serve as an independent test set.
 
 The model beat the half-credit baseline by 6,318 points overall (23,358 − 17,040). The entire 20% group contributed just **23** of those points (773 − 750). Almost all the model’s advantage came from groups where the order could make no difference to this list.
 
@@ -103,7 +103,7 @@ The estimated change at the cutoff went in opposite directions in June and Decem
 
 Of 435 companies reporting 0% late, 64 had previously reported at least 25% late in the history we could see. Among companies with a follow-up, **29 of 55** in that group crossed again. Among those with no visible earlier crossing, **15 of 288** crossed.
 
-We lacked outcomes for 9 companies in the first group and 83 in the second. Suppose none of the missing companies in the first group crossed and all the missing companies in the second did. Even then, the counts would be 29/64 versus 98/371. Rounding, changes in reporting, missing records and common ownership could all contribute to the difference. A reported zero alone cannot establish that every invoice was paid on time.
+We lacked outcomes for 9 companies in the first group and 83 in the second. Suppose none of those 9 crossed and all 83 did. Even then, the counts would be 29/64 versus 98/371. Rounding, changes in reporting, missing records and common ownership could all contribute to the difference. A reported zero alone cannot establish that every invoice was paid on time.
 
 We noticed this pattern after looking at the outcomes. We gave priority to companies that reported zero after an earlier crossing. For each one we added, we removed the lowest-ranked remaining company from the latest-rate list. At a 10% budget, the changes in documented crossings were **+1, +2, −9, +9** across the four dates from June 2024 to December 2025. In 2025, the rule found nine fewer cases in June and nine more in December. December had a shorter follow-up. Before giving a company priority on that basis, a supplier could ask what changed between reports and check whether its own ledger shows the same change.
 
@@ -113,7 +113,7 @@ The earlier test prompted the question about ties. We used a new decision date a
 
 We kept the original history and eligibility rules. The first reporting period had to start 1–200 days after the decision. The snapshot allowed 350 days of follow-up, through 16 December 2026. If the report ID or the combination of company and period end matched an outcome from the earlier test, we marked the outcome unknown. We never substituted a later report or pooled these results with the earlier 450-day study.
 
-We used the original training dates and features, adding the prior average late share, frequency of earlier crossings, number of prior reports and annual change. We standardised the features using training companies with known outcomes. For each crossing, we drew up to eight distinct non-crossing companies at random from the same date and late-share group. With seed 2718 this produced 23,176 pairs.
+We kept the original training dates and features. We added the average late rate in earlier reports, how often the company had crossed, how many reports we had and the year-on-year change when available. We standardised the features using training companies with known outcomes. For each crossing, we drew up to eight distinct non-crossing companies at random from the same date and late-share group. With seed 2718 this produced 23,176 pairs.
 
 For each pair we took the difference between the two feature vectors, then reversed the order and the label. We fitted logistic regression with L2 regularisation, C=0.01 and no intercept. We use the scores only to choose which customer to call first. They do not estimate probabilities.
 
@@ -148,7 +148,7 @@ To calculate the late share, divide the number of payments that missed the agree
 - **Decision dates.** For 30 Jun 2024, 31 Dec 2024 and 30 Jun 2025, we used only reports whose periods had ended and whose filings had arrived by that date. For each company number and period end, we kept the latest filing. If two arrived on the same day, we kept the higher report ID. This approximates the effect of amendments. The export cannot show exactly which version a supplier saw at the time.
 - **Eligibility.** We worked backwards through two to four consecutive reports. The latest period had to end within the preceding 240 days, with a late share below 25%. Each period had to last 150–210 days inclusive, begin 1–31 days after the previous period ended and be filed on or after its end date. We required valid percentages, payment bands totalling 100 within two percentage points and average payment times of 0–365 days. We stopped at the first invalid report or break in the sequence. Missing history gives no assurance about payment behaviour.
 - **Outcome.** We took the first reported period starting 1–200 days after the decision and filed within 450 days of it. If the first candidate was invalid or none qualified, we recorded an unknown outcome. We counted a crossing when at least 25% of payments due were late. The time to the next period varies, and a missing filing can change which period we observe.
-- **Training.** We used known outcomes only for cohorts whose 450 days of follow-up had elapsed by the training date. Features covered report timing, late share, payment bands, days to pay, contractual terms, financing, e-invoicing and changes between reports. We excluded company identifiers, names, narrative fields and future outcomes. We coded missing numeric terms as −1, capped terms at 365 and counted only explicit True flags as yes.
+- **Training.** We trained only on known outcomes from cohorts whose 450 days of follow-up had elapsed by the training date. Features covered report timing, late share, payment bands, days to pay, contractual terms, financing, e-invoicing and changes between reports. We excluded company identifiers, names, narrative fields and future outcomes. We coded missing numeric terms as −1, capped terms at 365 and counted only explicit True flags as yes.
 - **Model selection.** In three forward checks from Dec 2021 to Dec 2022, the initial blend found 338 crossings and the latest-rate rule found 356. A revision during development raised the blend’s count to 354. See [all development results](results/development.json). We then fixed the specification and trained once on 21,817 observations through the Dec 2022 decision, including 2,897 crossings. We made no updates using test outcomes between dates.
 - **Blend.** Half the score comes from a prior with log odds of −3.9 + 0.16 times the latest percentage. A quarter comes from a boosted tree model whose prediction cannot fall as the latest percentage rises, holding other features fixed. The remaining quarter averages two other boosted models and standardised logistic regression. We used the score to rank customers. It has no probability calibration.
 - **List size.** We multiplied the budget fraction by the number of eligible companies and rounded up. A stable hash of the company number broke ties without using outcomes.
@@ -157,7 +157,7 @@ To calculate the late share, divide the number of payments that missed the agree
 
 The blend puts half its weight on the same latest rate we used as a benchmark. Its other terms draw on several reports. Many companies tied at the cutoff, which was 21%, 21% and 20% on the three dates. We cannot isolate which feature earned a particular company a place. Of the blend’s 1,000 checks, 606 ended below the threshold and 100 had unknown outcomes. The list missed 562 documented crossings.
 
-To check how much it mattered that some companies appeared in both training and testing, we divided companies into five groups. We left each group out of training in turn and scored only that group. Combining those predictions gave 296 crossings at the same budget. All five fits shared the same development decisions.
+Did the models benefit from seeing some of the same companies in training and testing? To check, we divided the companies into five groups. We left each group out of training in turn and scored only that group. Combining those predictions gave 296 crossings at the same budget. All five fits shared the same development decisions.
 
 The “Blend only” and “Latest only” controls count places separately on each date. After scoring, we kept the rankings fixed and checked three other ways the results might change.
 
@@ -177,7 +177,7 @@ Companies report their own figures and may amend or omit filings. The large comp
 
 A supplier can use the replay to see which customers a model would flag before committing working capital to new terms. A false alarm could lead a supplier to shorten a buyer’s terms unfairly. A missed warning could leave the supplier short of cash. Before changing terms, check the original filing dates, disputed invoices, contract and ledger.
 
-We assign the same cost to every review. The exercise covers no trades or asset returns, so trading fees and slippage do not enter the calculation.
+We assign the same cost to every review. The exercise involves no trades, so trading fees and slippage do not enter the calculation.
 
 ## Rebuild and verify
 
@@ -197,7 +197,7 @@ uv run --frozen python -m duefold.package
 
 We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scikit-learn 1.7.2 and SciPy 1.18.1. Training limits each thread pool to one thread. A change in line endings or a platform difference in floating-point arithmetic can cause a digest mismatch. Keep the original locked file and the fixed data snapshot. Investigate any differences before reporting a match.
 
-**To run individual stages**, use a scratch copy because these commands overwrite generated files. Run them in order.
+**Run individual stages.** Work in a separate copy. These commands overwrite generated files and must run in order.
 
 - `python -m duefold.evaluate dev`
 - `python -m duefold.evaluate test`

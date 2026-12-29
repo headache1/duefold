@@ -6,26 +6,26 @@
   var PAGE_SIZE = 25;
   var METHODS = [
     { key: 'rank', label: 'Original blend', note: 'Recent rate, boosted trees and logistic regression' },
-    { key: 'lastRank', label: 'Latest late share', note: 'Highest latest figure first' },
+    { key: 'lastRank', label: 'Latest late share', note: 'Highest reported late rate first' },
     { key: 'meanRank', label: 'Recent average', note: 'Average of up to four reports' },
-    { key: 'trendRank', label: 'Recent trend', note: 'Allows for the recent direction' },
+    { key: 'trendRank', label: 'Recent trend', note: 'Latest rate plus half the recent change' },
     { key: 'logitRank', label: 'Logistic regression', note: 'Simpler statistical model' }
   ];
 
   var RULES_COPY = [
-    'Eligibility requires 2–4 consecutive usable reports filed by the cut-off date, with the latest showing under 25% of payments due paid late.',
-    'The follow-up outcome is the first reported period starting 1–200 days after the cut-off, filed within 450 days. Reaching 25% or more counts as a crossing (an illustrative one-in-four scenario, not a statutory default).',
-    'Missing or invalid follow-ups remain untracked and are never counted as improvement.',
-    'Rankings are frozen and evaluated at equal slot counts; ties break by a fixed company-number hash that never sees outcomes.',
-    'Full study details and reproducibility steps live in the <a href="../README.md">project README</a>.'
+    'We used 2–4 consecutive reports available by the review date. To qualify, a company had to report fewer than 25% of payments late in its latest filing.',
+    'We looked for the first period starting 1–200 days after the review date and allowed 450 days for filing. We counted a crossing when at least 25% of payments due were late. That threshold has no legal significance.',
+    'If the next report was missing or invalid, we marked the outcome unknown.',
+    'We fixed the rankings before checking outcomes. Each method gets the same number of checks. A fixed hash of the company number breaks ties.',
+    'See the <a href="../README.md">study notes</a> for the methods and steps to reproduce the results.'
   ];
 
   var LIMITS_COPY = [
-    'Company-wide self-reported filings cover six-month aggregates and may be amended later; they cannot forecast an individual supplier or invoice.',
-    'Only large businesses required to report under UK rules appear; many smaller customers are absent.',
-    '“Late” is relative to each company’s agreed terms — a long contractual term can be met on time and still strain cash flow.',
-    'Only the available public export snapshot is replayed; historical patterns can stop holding.',
-    'This is an educational historical review tool — not a credit rating, investment recommendation, or distress probability.'
+    'Companies report six months of payments at a time and can amend their figures. These totals cannot tell you when a particular invoice will be paid.',
+    'UK reporting rules cover large businesses. Many smaller customers are missing.',
+    '“Late” depends on the agreed deadline. A customer can pay on time under a long contract term and still strain your cash flow.',
+    'We used one public export. Patterns in these reports may change.',
+    'This exercise offers no credit rating, investment advice or estimate of financial distress.'
   ];
 
   function $(id) { return document.getElementById(id); }
@@ -157,13 +157,13 @@
     if (!last) return 'No earlier filing';
     if (h.length < 2) return pct(last.late) + ' late in latest filing';
     var prev = h[h.length - 2], diff = last.late - prev.late;
-    if (Math.abs(diff) < 1) return 'Flat vs ' + pct(prev.late) + ' prior';
+    if (Math.abs(diff) < 1) return 'Unchanged at ' + pct(prev.late);
     return (diff > 0 ? 'Up from ' : 'Down from ') + pct(prev.late);
   }
 
   function findingText(row) {
     var h = historyOf(row), last = latestOf(row);
-    if (!last) return 'No prior statutory report is available for this cut-off date.';
+    if (!last) return 'No earlier filing was available on this date.';
     var text = 'For the period ending ' + fmtDate(last.end) + ', ' + pct(last.late) +
       ' of payments due missed the agreed deadline';
     if (h.length > 1) {
@@ -171,7 +171,7 @@
       text += (last.late === prev.late ? ', unchanged from the previous period' :
         ', ' + (last.late > prev.late ? 'up' : 'down') + ' from ' + pct(prev.late) + ' in the previous period');
     }
-    text += '. Payments made took ' + fig(last.days) + ' days on average.';
+    text += '. The company took ' + fig(last.days) + ' days on average to pay.';
     if (typeof last.slow === 'number') text += ' ' + pct(last.slow) + ' took over 60 days.';
     return text;
   }
@@ -182,8 +182,8 @@
     if (h.length > 1) {
       var prev = h[h.length - 2];
       if (last.late - prev.late >= 3) {
-        list.push('Your reported late share rose from ' + pct(prev.late) + ' to ' + pct(last.late) +
-          '. Has anything changed in how supplier invoices are approved or scheduled?');
+        list.push('The share of payments you reported late rose from ' + pct(prev.late) + ' to ' + pct(last.late) +
+          '. Have you changed how you approve invoices or schedule payments?');
       }
       if (last.days - prev.days >= 3) {
         list.push('Average time to pay rose from ' + fig(prev.days) + ' to ' + fig(last.days) +
@@ -191,12 +191,12 @@
       }
       var lates = h.map(function (x) { return x.late; });
       if (Math.max.apply(null, lates) - Math.min.apply(null, lates) >= 15) {
-        list.push('Reported late shares varied widely across recent periods. Are specific seasons or invoice types held longer?');
+        list.push('Your late payment rate has varied widely. Do delays cluster at certain times of year or affect certain types of invoices?');
       }
     }
     if (last.slow >= 5) list.push(pct(last.slow) + ' of paid invoices took over 60 days. Would ours fall into that group, and why?');
     if (last.late >= 15) list.push('What typically delays an invoice past its agreed due date, and who can resolve a hold quickly?');
-    list.push('Can you confirm in writing the payment term, the start date for counting days, and required invoice fields?');
+    list.push('Can you confirm in writing when the payment period starts, how long it lasts and what details you need on our invoices?');
     list.push('Do these company-wide filings reflect how smaller suppliers like us are paid?');
     return list.slice(0, 4);
   }
@@ -215,8 +215,8 @@
     });
     lines.push('', 'Questions before renewal');
     renewalQuestions(row).forEach(function (q) { lines.push('- ' + q); });
-    lines.push('', 'Customer response:', 'Our ledger experience:', 'Next step and owner:', '',
-      'Company-wide self-reported filings only. Not a credit rating, investment view, or invoice forecast.',
+    lines.push('', 'Customer response:', 'What our ledger shows:', 'Next step and owner:', '',
+      'This note uses company-wide reports. It offers no credit rating, investment advice or forecast for an individual invoice.',
       'Contains public sector information licensed under the Open Government Licence v3.0.');
     return lines.join('\n');
   }
@@ -283,7 +283,7 @@
             var c = r.outcome.late >= LIMIT;
             flags += '<span class="row-flag ' + (c ? 'is-crossed' : 'is-below') + '">Later ' + pct(r.outcome.late) + (c ? ' · ≥25%' : ' · <25%') + '</span>';
           } else {
-            flags += '<span class="row-flag is-untracked">Later not tracked</span>';
+            flags += '<span class="row-flag is-untracked">No follow-up</span>';
           }
         }
         html += '<li><button type="button" class="ledger-row" data-id="' + esc(r.id) + '"' + (r.id === current ? ' aria-current="true"' : '') + '>' +
@@ -389,20 +389,20 @@
         '<button type="button" class="btn-subtle" id="reveal-inline">Hide outcome</button></div>';
     }
     return '<div class="outcome-strip is-untracked"><div class="outcome-copy">' +
-      '<p class="outcome-headline">Not tracked — outcome unknown</p>' +
-      '<p class="outcome-detail">No usable first follow-up period was filed within 450 days. Untracked never means payment improved.</p></div>' +
+      '<p class="outcome-headline">Outcome unknown</p>' +
+      '<p class="outcome-detail">We found no usable first report within 450 days. We cannot tell whether payments improved.</p></div>' +
       '<button type="button" class="btn-subtle" id="reveal-inline">Hide outcome</button></div>';
   }
 
   function comparisonVerdictHtml(row, k) {
     var earlier = historyOf(row).slice(0, -1);
     var breaches = earlier.filter(function (p) { return p.late >= LIMIT; }).length;
-    var lead = row.rank <= k && row.lastRank > k ? 'The blend adds this check while latest late share leaves it out.'
-      : row.rank > k && row.lastRank <= k ? 'Latest late share picks this check while the blend leaves it out.'
-      : row.rank <= k ? 'Both The original blend and latest late share include this check.'
-      : 'Both The original blend and latest late share leave this check outside the budget.';
+    var lead = row.rank <= k && row.lastRank > k ? 'The blend selects this company. The latest-rate rule leaves it out.'
+      : row.rank > k && row.lastRank <= k ? 'The latest-rate rule selects this company. The blend leaves it out.'
+      : row.rank <= k ? 'Both the blend and the latest-rate rule select this company.'
+      : 'Neither the blend nor the latest-rate rule selects this company.';
     return '<p class="comparison-verdict"><strong>' + esc(lead) + '</strong> Blend #' + num(row.rank) + ' vs Latest share #' + num(row.lastRank) +
-      '. ' + num(breaches) + ' of ' + num(earlier.length) + ' earlier displayed filings were at or above 25% (historical context, not a causal explanation).</p>';
+      '. ' + num(breaches) + ' of ' + num(earlier.length) + ' earlier reports shown here reached 25%. These figures alone cannot explain the ranking.</p>';
   }
 
   function rankTableHtml(row, k, total) {
@@ -452,7 +452,7 @@
     var isEdited = Object.prototype.hasOwnProperty.call(state.notes, noteKey);
     var noteText = isEdited ? state.notes[noteKey] : defaultNote(row);
 
-    var chartDesc = 'Reported share of invoices paid past agreed terms for ' + row.name + ': ' +
+    var chartDesc = 'Percentage of payments due that missed the deadline for ' + row.name + ': ' +
       h.map(function (p) { return fmtDate(p.end) + ', ' + pct(p.late); }).join('; ') + '.' +
       (isRevealed() ? (row.outcome ? ' Follow-up period: ' + pct(row.outcome.late) + '.' : ' Follow-up result not tracked.') : ' Follow-up period hidden.');
 
@@ -476,7 +476,7 @@
       '</div>' +
 
       '<section class="dossier-section" aria-label="Payment history">' +
-        '<div class="section-head"><h2>Payment history</h2><p class="section-hint">Share of payments due that missed agreed terms, by invoice count</p></div>' +
+        '<div class="section-head"><h2>Payment history</h2><p class="section-hint">Percentage of payments due that missed the deadline, by count</p></div>' +
         '<figure data-picture class="fold-figure" role="img" aria-label="' + esc(chartDesc) + '"><div class="chart-host" id="history-chart"></div></figure>' +
         outcomeStripHtml(row) +
         '<details class="filings-disclosure"><summary>View original UK filings (' + num(h.length) + ' reports)</summary>' +
@@ -486,25 +486,25 @@
       '</section>' +
 
       '<section class="dossier-section" aria-label="Ranking comparison">' +
-        '<div class="section-head"><h2>How the five rankings place this company</h2><p class="section-hint">Lower rank comes first · identical ' + num(k) + '-company budget</p></div>' +
+        '<div class="section-head"><h2>How the five rankings place this company</h2><p class="section-hint">Rank 1 comes first · same ' + num(k) + '-company budget</p></div>' +
         comparisonVerdictHtml(row, k) + rankTableHtml(row, k, total) +
-        '<p class="section-hint">Original blend ranking signal: <span class="tabular">' + (typeof row.score === 'number' ? row.score.toFixed(3) : '–') + '</span> (0–1 ordering scale; higher moves up). Not a calibrated probability or credit rating.</p>' +
+        '<p class="section-hint">Blend score: <span class="tabular">' + (typeof row.score === 'number' ? row.score.toFixed(3) : '–') + '</span> on a scale of 0 to 1. Higher scores come first. The score gives no probability or credit rating.</p>' +
       '</section>' +
 
       '<section class="dossier-section" aria-label="Renewal preparation"><div class="action-grid">' +
         '<div><div class="section-head"><h2>Ask before you renew</h2></div><p class="ask-lead">' + esc(qs[0]) + '</p>' +
           (qs.length > 1 ? '<ul class="ask-list">' + qs.slice(1).map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' : '') +
-          '<p class="section-hint hint-spaced">Prompts are rule-based checks from the filings, not explanations of model weights.</p></div>' +
-        '<div class="cash-box"><div class="section-head"><h2>Working-capital delay check</h2></div>' +
+          '<p class="section-hint hint-spaced">Simple rules pick these questions from the filings. They do not explain the model’s ranking.</p></div>' +
+        '<div class="cash-box"><div class="section-head"><h2>How much cash would a delay tie up?</h2></div>' +
           '<p class="cash-ground">Latest filing: ' + esc(fig(last && last.days)) + ' avg days · ' + esc(pct(last && last.slow)) + ' over 60 days</p>' +
-          '<p class="section-hint">Fictional illustration only — assumes steady sales with every receipt delayed equally. Independent of the filing.</p>' +
+          '<p class="section-hint">Try a fictional example with steady sales and the same delay on every payment. The calculation uses only the figures you enter.</p>' +
           '<div class="cash-controls">' +
             '<div class="cash-field"><div class="cash-field-top"><label for="cash-sales">Sales every 30 days</label><div class="preset-row">' +
               '<button type="button" class="preset-btn" data-preset-sales="3000">£3k</button>' +
               '<button type="button" class="preset-btn" data-preset-sales="15000">£15k</button>' +
               '<button type="button" class="preset-btn" data-preset-sales="60000">£60k</button></div></div>' +
               '<div class="num-input-wrap"><span class="num-prefix" aria-hidden="true">£</span><input type="number" id="cash-sales" min="0" step="any" value="' + esc(state.cashSales) + '"></div></div>' +
-            '<div class="cash-field"><div class="cash-field-top"><label for="cash-days">Extra payment wait</label><div class="preset-row">' +
+            '<div class="cash-field"><div class="cash-field-top"><label for="cash-days">Extra days to pay</label><div class="preset-row">' +
               '<button type="button" class="preset-btn" data-preset-days="7">7d</button>' +
               '<button type="button" class="preset-btn" data-preset-days="14">14d</button>' +
               '<button type="button" class="preset-btn" data-preset-days="30">30d</button></div></div>' +
@@ -515,7 +515,7 @@
       '</div></section>' +
 
       '<section class="dossier-section" aria-label="Renewal review note">' +
-        '<div class="section-head"><h2><label for="review-note">Renewal review note</label></h2><p class="section-hint">Use fictional notes only. Kept in memory until reload. Outcomes are never appended.</p></div>' +
+        '<div class="section-head"><h2><label for="review-note">Renewal review note</label></h2><p class="section-hint">Use fictional details only. Reloading clears your notes. The note leaves out later outcomes.</p></div>' +
         '<textarea id="review-note" class="note-textarea" spellcheck="false">' + esc(noteText) + '</textarea>' +
         '<div class="note-actions"><button type="button" class="btn-primary" id="copy-note">Copy note</button>' +
           '<button type="button" class="btn-subtle" id="export-note">Export .txt</button>' +
@@ -606,23 +606,23 @@
     }).join('');
 
     var honesty = state.share === 0.1 && ci
-      ? '<div class="honesty-callout"><strong>No clear advantage over sorting by latest late share.</strong> At the primary 10% budget, recall difference was ' +
+      ? '<div class="honesty-callout"><strong>The blend showed no clear advantage over the latest rate.</strong> At the 10% budget, the difference in recall was ' +
         (comp.recall_gain_pp >= 0 ? '+' : '') + comp.recall_gain_pp.toFixed(2) + ' percentage points (95% firm-clustered bootstrap interval: ' +
         ci[0].toFixed(2) + ' to ' + (ci[1] >= 0 ? '+' : '') + ci[1].toFixed(2) + ' pp' +
-        (ext ? '; unknown-outcome extremes: ' + ext[0] + ' to +' + ext[1] + ' cases' : '') +
-        '). Logistic regression led in total hits, driven by December 2024 rather than every date.</div>'
+        (ext ? ', range allowing for missing outcomes ' + ext[0] + ' to +' + ext[1] + ' cases' : '') +
+        '). Logistic regression found the most cases overall. Its lead came entirely from December 2024.</div>'
       : '<div class="honesty-callout"><strong>Secondary budget comparison (' + Math.round(state.share * 100) + '%).</strong> The primary evaluation used a 10% review budget.</div>';
 
     return '<section class="ev-section" aria-label="Pooled three-date results">' +
       '<div class="section-head"><h2>Across all three cut-off dates · ' + num(total.slots) + ' checks per method</h2>' +
       '<p class="section-hint">' + num(total.decisions) + ' company-date decisions' + (comp.companies ? ' across ' + num(comp.companies) + ' distinct companies' : '') + '</p></div>' +
-      '<p class="ev-lead">The original blend and latest late share agreed on ' + num(total.shared) + ' of ' + num(total.slots) +
-        ' checks. Uniform random selection would expect ' + esc(fig(total.random, 2)) + ' of ' + num(total.events) +
-        ' known crossings; ' + num(total.unknown) + ' company-dates lacked a usable follow-up.</p>' +
+      '<p class="ev-lead">The blend and the latest-rate rule agreed on ' + num(total.shared) + ' of ' + num(total.slots) +
+        ' checks. A random draw would find an average of ' + esc(fig(total.random, 2)) + ' of ' + num(total.events) +
+        ' known crossings. ' + num(total.unknown) + ' reviews lacked a usable follow-up.</p>' +
       '<div class="table-wrap"><table class="data-table"><caption>Equal capacity on every date · companies may recur across dates</caption>' +
       '<thead><tr><th scope="col">Method</th><th scope="col">Found</th><th scope="col">Recall</th><th scope="col">Untracked in list</th><th scope="col">No earlier ≥25% (found / checked)</th></tr></thead>' +
       '<tbody>' + trs + '</tbody></table></div>' +
-      '<p class="section-hint hint-spaced">The final column isolates companies below 25% in every displayed prior filing (' + num(total.fresh) + ' observed crossings total). Higher counts can reflect more slots spent on that subgroup.</p>' +
+      '<p class="section-hint hint-spaced">The last column counts companies below 25% in every earlier filing shown (' + num(total.fresh) + ' observed crossings total). A method can find more of these cases simply by checking more companies in this group.</p>' +
       honesty + '</section>';
   }
 
@@ -641,9 +641,9 @@
           '<div class="excl-seg-high" style="width:' + (x.already_high / universe * 100).toFixed(2) + '%"></div>' +
           '<div class="excl-seg-withhold" style="width:' + (withheld / universe * 100).toFixed(2) + '%"></div></div>' +
         '<div class="excl-breakdown">' +
-          '<div class="excl-item"><div class="excl-label"><span class="excl-swatch excl-seg-eligible"></span>Eligible in this desk</div><div class="excl-num">' + num(eligible) + '</div><p class="excl-desc">2–4 consecutive usable filings and latest late share below 25%.</p></div>' +
-          '<div class="excl-item"><div class="excl-label"><span class="excl-swatch excl-seg-high"></span>Already ≥25% late</div><div class="excl-num">' + num(x.already_high) + '</div><p class="excl-desc">Review separately; outside the early-warning transition question.</p></div>' +
-          '<div class="excl-item"><div class="excl-label"><span class="excl-swatch excl-seg-withhold"></span>Withhold judgement</div><div class="excl-num">' + num(withheld) + '</div><p class="excl-desc">' + num(x.absent_or_stale) + ' absent or stale, ' + num(x.short_or_irregular) + ' short or irregular. Request an update before comparing.</p></div>' +
+          '<div class="excl-item"><div class="excl-label"><span class="excl-swatch excl-seg-eligible"></span>Eligible for review</div><div class="excl-num">' + num(eligible) + '</div><p class="excl-desc">2–4 consecutive usable filings and latest late share below 25%.</p></div>' +
+          '<div class="excl-item"><div class="excl-label"><span class="excl-swatch excl-seg-high"></span>Already ≥25% late</div><div class="excl-num">' + num(x.already_high) + '</div><p class="excl-desc">These companies had already reached the threshold at the review date.</p></div>' +
+          '<div class="excl-item"><div class="excl-label"><span class="excl-swatch excl-seg-withhold"></span>Insufficient history</div><div class="excl-num">' + num(withheld) + '</div><p class="excl-desc">' + num(x.absent_or_stale) + ' absent or stale, ' + num(x.short_or_irregular) + ' short or irregular. Request an update before comparing.</p></div>' +
         '</div></figure></section>';
   }
 
@@ -652,7 +652,7 @@
 
     if (!open) {
       singleHtml = '<section class="ev-section"><div class="sealed-panel"><div><h2>Outcomes for ' + esc(fmtDate(cut().date)) + ' are hidden</h2>' +
-        '<p>Comparison tables use reports filed after the cut-off date. Unfold this date when you are ready to verify how the five methods performed.</p></div>' +
+        '<p>Comparison tables use reports filed after the cut-off date. Select “Reveal outcomes” to compare the five methods.</p></div>' +
         '<button type="button" class="btn-primary" id="reveal-evidence">Reveal ' + esc(fmtCutShort(cut().date)) + ' outcomes</button></div></section>';
     } else {
       var events = 0, unknownTotal = 0;
@@ -661,8 +661,8 @@
       randomExpected = all.length ? (k * events / all.length) : 0;
       var gap = results[0].hits - results[1].hits;
       var verdict = gap === 0
-        ? 'The original blend and latest late share tied at ' + num(results[0].hits) + ' of ' + num(events) + ' known crossings.'
-        : 'The original blend found ' + num(results[0].hits) + ' of ' + num(events) + ' known crossings — ' + num(Math.abs(gap)) + (gap > 0 ? ' more' : ' fewer') + ' than latest late share.';
+        ? 'The blend and the latest-rate rule tied at ' + num(results[0].hits) + ' of ' + num(events) + ' known crossings.'
+        : 'The original blend found ' + num(results[0].hits) + ' of ' + num(events) + ' known crossings — ' + num(Math.abs(gap)) + (gap > 0 ? ' more' : ' fewer') + ' than the latest-rate rule.';
 
       var dfOnly = all.filter(function (r) { return r.rank <= k && r.lastRank > k; });
       var ltOnly = all.filter(function (r) { return r.lastRank <= k && r.rank > k; });
@@ -682,9 +682,9 @@
 
       singleHtml = '<section class="ev-section" aria-label="Single-date outcome check">' +
         '<div class="section-head"><h2>' + esc(verdict) + '</h2><button type="button" class="btn-subtle" id="reveal-evidence">Hide outcomes</button></div>' +
-        '<p class="section-hint">“Found” = company under 25% late on ' + esc(fmtDate(cut().date)) + ' whose next qualifying filing reached 25% or more. Each method gets ' + num(k) + ' checks; random selection expects ' + esc(fig(randomExpected, 1)) + '.</p>' +
+        '<p class="section-hint">“Found” counts companies below 25% late on ' + esc(fmtDate(cut().date)) + ' whose next qualifying filing reached 25% or more. Each method gets ' + num(k) + ' checks. A random draw would find an average of ' + esc(fig(randomExpected, 1)) + '.</p>' +
         '<div class="ev-split"><figure data-picture class="bar-picture" role="img" aria-label="' + esc(barDesc) + '"><div id="evidence-bars"></div></figure>' +
-          '<div class="swaps-panel"><h3>What changed at the review line?</h3><p>The original blend and latest late share agreed on ' + num(k - dfOnly.length) + ' checks and differed on ' + num(dfOnly.length) + ' slots each.</p>' +
+          '<div class="swaps-panel"><h3>What changed at the review line?</h3><p>The blend and the latest-rate rule agreed on ' + num(k - dfOnly.length) + ' checks and differed on ' + num(dfOnly.length) + ' slots each.</p>' +
             '<div class="swap-pair">' +
               '<div class="swap-col"><div class="swap-col-head is-ours">Blend only (' + num(dfOnly.length) + ')</div><div class="swap-col-val">' + num(dfHits) + ' found</div><div class="swap-col-meta">' + num(dfUnk) + ' untracked</div></div>' +
               '<div class="swap-col"><div class="swap-col-head">Latest only (' + num(ltOnly.length) + ')</div><div class="swap-col-val">' + num(ltHits) + ' found</div><div class="swap-col-meta">' + num(ltUnk) + ' untracked</div></div>' +
@@ -695,7 +695,7 @@
         '<div class="table-wrap"><table class="data-table"><caption>' + num(events) + ' known crossings among ' + esc(companiesText(all.length)) + '; ' + num(unknownTotal) + ' untracked</caption>' +
           '<thead><tr><th scope="col">Method</th><th scope="col">Reviewed</th><th scope="col">Found</th><th scope="col">Missed</th><th scope="col">Untracked</th><th scope="col">Found / tracked</th></tr></thead>' +
           '<tbody>' + trs + '</tbody></table></div>' +
-        '<p class="section-hint hint-spaced">Untracked companies consume review slots and are never treated as improved. Known and missed totals cover tracked outcomes only. One cut-off date does not prove future outperformance.</p></section>';
+        '<p class="section-hint hint-spaced">Companies with missing outcomes still take a place. We count cases found and missed only when we know the outcome. Results may differ on another date.</p></section>';
     }
 
     $('panel-evidence').innerHTML =
@@ -703,14 +703,14 @@
       '<p class="ev-lead">Each of the five methods selects ' + num(k) + ' of ' + num(all.length) + ' eligible companies.</p></header>' +
       singleHtml + (open ? pooledBlockHtml() : '') + exclusionsBlockHtml() +
       '<section class="ev-section" aria-label="Method rules and boundaries"><div class="ref-grid">' +
-        '<div class="ref-col"><h2>How the replay is defined</h2><ul class="ref-list">' + RULES_COPY.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="ref-col"><h2>How we ran the comparison</h2><ul class="ref-list">' + RULES_COPY.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' +
         '<div class="ref-col"><h2>What these figures cannot tell you</h2><ul class="ref-list">' + LIMITS_COPY.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
       '</div></section>' +
       '<section class="ev-section source-block" aria-label="Data source and licence"><h2>Source &amp; Open Government Licence v3.0</h2>' +
         '<p>Statutory payment-practices filings from the UK Department for Business and Trade ' +
         '<a href="https://check-payment-practices.service.gov.uk/" target="_blank" rel="noopener noreferrer">Check payment practices service</a>, ' +
         'reused under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>. ' +
-        (data.asOf ? 'Public export snapshot collected up to ' + esc(fmtDate(data.asOf)) + '. ' : '') + 'No UK government endorsement.</p></section></div>';
+        (data.asOf ? 'Public export through ' + esc(fmtDate(data.asOf)) + '. ' : '') + 'No UK government endorsement.</p></section></div>';
 
     if (open && results) drawEvidenceBars(results, randomExpected);
   }

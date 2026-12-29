@@ -31,12 +31,12 @@
     const tied = win===null?'Follow-up incomplete':win==='both'?'Both reached 25%':win==='neither'?'Both stayed below 25%':null;
     const line = tied || (a===win ? 'You found the crossing.' : 'The other customer crossed.');
     const detail = list.map((c,i)=>`${label[i]} ${c.outcome?c.outcome.late+'%':'unknown'}`).join(' · ');
-    let text = tied?'This pair gives no winner. It stays in the audit.':m===win?'The model chose the company that later reached 25%.':'The model missed this one.';
+    let text = tied?'We keep this pair in the record, but it does not count towards your score.':m===win?'The model chose the company that later reached 25%.':'The model missed this one.';
     if (m===null) text='The model could not separate these two.';
     if(take.guided) text += [
-      ' Both averaged 16 days. Average days can hide a missed deadline when terms differ.',
-      ' A reported zero can follow years of late payments. Check what changed before extending terms.',
-      ' This time the model picked B. A single case cannot tell us whether a new ranking improves the list.'
+      ' Both averaged 16 days. Whether that counts as late depends on the agreed deadline.',
+      ' A company reporting 0% late today may have missed deadlines before. Check what changed before extending terms.',
+      ' This time the model picked B. To judge the ranking, look at the whole list.'
     ][take.step];
     return `<div class="receipt" tabindex="-1" id="call-result" role="status">
       <div class="tag">Later filings &nbsp; / &nbsp; ${detail}</div><h2>${line}</h2>
@@ -54,7 +54,7 @@
       if(typeof winner!=='number')return;
       scored++; mine+=Number(a===winner); ai+=modelChoice(cs)===null?0.5:Number(modelChoice(cs)===winner);
     });
-    return `${seen} tried · ${scored} with one known crossing and one known non-crossing · You ${mine} / Model ${ai}. Guided cases excluded. Practice only.`;
+    return `${seen} tried · ${scored} with both outcomes known and one crossing · You ${mine} / Model ${ai}. Guided cases excluded. Practice only.`;
   }
   function decision() {
     const list=companies(), done=take.answers.has(number());
@@ -63,7 +63,7 @@
     panel.innerHTML=`<div class="intro">
       <div><div class="tag">UK supplier review &nbsp; / &nbsp; 31 Dec 2025</div>
       <h1>Two customers. <em>One call.</em></h1></div>
-      <p>Before renewing terms, you can call one customer. Both reported <b>${rate}%</b> of payments past agreed terms${same?` and <b>${last(list[0]).days} days</b> to pay on average`:''}. Who will reach <b>25%</b> in a later filing?</p>
+      <p>You have time for one call before renewing terms. Both customers missed the deadline on <b>${rate}%</b> of payments due${same?`. Both took <b>${last(list[0]).days} days</b> on average to pay`:''}. Who will report at least <b>25%</b> late next time?</p>
       </div>
       <div class="casebar">
        <div class="segmented"><button data-action="guided" aria-pressed="${take.guided}">Guided cases</button><button data-action="blind" aria-pressed="${!take.guided}">Full draw</button></div>
@@ -78,13 +78,13 @@
         <div class="firms">${list.map((c,i)=>`<div>${glyph(i)}<div><strong>${esc(c.name)}</strong><span>${last(c).days} days to pay · ${date(last(c).end)}</span></div></div>`).join('')}</div>
        </div>
        <aside class="callside">${done?outcomeText(list):`<div class="tag">Your decision &nbsp; / &nbsp; 1 slot</div>
-        <h2 id="choose" tabindex="-1">Who gets the call?</h2><p>Pick first. Then compare your choice with the model and the later filings.</p>
+        <h2 id="choose" tabindex="-1">Who gets the call?</h2><p>Pick a customer to see who the model chose and what both reported next.</p>
         ${list.map((c,i)=>`<button class="choice co${i}" data-pick="${i}">${glyph(i)}<strong>${esc(c.name)}</strong><span>→</span></button>`).join('')}
-        <div class="fine">Either, both or neither may cross. Some reports have no usable follow-up.</div>`}</aside>
+        <div class="fine">Both customers could reach 25%, or neither might. Some follow-ups are missing.</div>`}</aside>
       </div>
       <div class="under">
        <details><summary>Inspect the public filings</summary>
-        <p>Each point is a reporting period, usually six months. Period ends can differ. External reports need an internet connection.</p>
+        <p>Each point is a reporting period, usually six months. The dates may differ between companies. You’ll need internet access to open the filings.</p>
         <div class="filings">${list.map((c,i)=>`<div><b>${label[i]} · ${esc(c.name)}</b>${c.history.map(link).join('')}${done?(c.outcome?`<strong>Later period</strong>${link(c.outcome)}`:`<span>Untracked · ${c.status}</span>`):''}</div>`).join('')}</div>
        </details>
        ${take.guided?'<button class="textbutton" data-action="study">Explore the full study →</button>':`<form id="jump"><label for="serial">Pair number</label> <input id="serial" type="number" min="1" max="${deck.length}" required value="${take.index+1}"> <button>Go</button></form>`}
@@ -179,7 +179,7 @@
       return {changed:a!==b, row:`<tr><th scope="row">${esc(c.name)} <a href="https://check-payment-practices.service.gov.uk/report/${last(c).report}" target="_blank" rel="noopener noreferrer" aria-label="Latest filing for ${esc(c.name)}">↗</a></th><td>${status}</td><td>${c.outcome?link(c.outcome):'Unknown'}</td></tr>`};
     });
     return `<details><summary>Inspect ${q.tied} companies at ${q.boundary}% late</summary>
-    <p>Changes appear first. Each order uses exactly ${q.slots} of these places. “Outside” means neither method selected the company.</p>
+    <p>Companies that changed places appear first. Each method selects ${q.slots} companies. “Outside” means neither method selected the company.</p>
     <div class="table-wrap moved" tabindex="0" role="region" aria-label="Companies tied at the cutoff"><table class="data-table"><thead><tr><th>Customer</th><th>Model</th><th>Later period end</th></tr></thead>
     <tbody>${entries.sort((a,b)=>Number(b.changed)-Number(a.changed)).map(e=>e.row).join('')}</tbody></table></div></details>`;
   }
@@ -192,30 +192,30 @@
     const names={pair:'Pairwise model',last:'Latest share',model:'Original blend',logit:'Logistic regression',mean:'Recent average',trend:'Recent trend'};
     const lines=Object.entries(names).map(([m,name])=>`<tr><th scope="row">${name}<small>${m==='pair'||m==='last'?'Tie-break at cutoff only':'Ranks full cohort'}</small></th><td>${percent(r[m])}</td><td>${q.methods[m].hits}</td><td>${q.methods[m].unknown}</td><td>${window.DUEFOLD_FRONTIER.presets[take.share].methods[m].hits}</td></tr>`).join('');
     study.innerHTML=`<div class="intro"><div><div class="tag">31 Dec 2025 · 350 days &nbsp; / &nbsp; ${commas(R.n)} companies</div>
-      <h1>Where the signal <em>fades.</em></h1></div>
-      <p>History helped separate customers with the same late share. Most of that edge disappeared exactly where the review list filled up.</p></div>
+      <h1>Who makes <em>the list?</em></h1></div>
+      <p>Payment history helped break ties overall. At the 10% cutoff, the model barely beat chance.</p></div>
       <div class="chapters">
        <section class="chapter"><div class="tag">01 &nbsp; / &nbsp; The matched test</div>
         <h2>Which customer crossed?</h2>
-        <p>Of ${commas(c.informative)} same-rate pairs with exactly one documented crossing and both outcomes known, the model put that customer first ${commas(primary.wins.pair)} times.</p>
+        <p>In ${commas(c.informative)} pairs, both customers reported the same late rate and only one later reached 25%. The model ranked that customer first ${commas(primary.wins.pair)} times.</p>
         ${ratesFig([['All tied rates',r.pair,commas(c.informative)+' pairs'],['0–14% late',bands.low.percent,commas(bands.low.n)+' pairs'],['15–24% late',bands.high.percent,commas(bands.high.n)+' pairs']], 'Share of informative pairs ranked correctly')}
-        <p class="fine">50% means a coin flip. Overall 95% interval ${primary.interval.map(n).join('–')}%. In the 15–24% band it spans ${bands.high.interval.map(n).join('–')}%. Companies recur across pairs.</p>
-        <div class="pair-count"><b>${commas(window.DUEFOLD_FRONTIER.presets[take.share].methods.pair.across)} / ${commas(c.informative)}</b> informative pairs straddle the model’s last place. ${q.slots===q.tied?'Everyone in the tie fits.':'One customer made the list and the other missed it.'}</div>
-        <details><summary>Who counted and who did not?</summary>
+        <p class="fine">A coin flip would average 50%. The overall 95% interval is ${primary.interval.map(n).join('–')}%. In the 15–24% band it spans ${bands.high.interval.map(n).join('–')}%. Companies can appear in many pairs.</p>
+        <div class="pair-count"><b>${commas(window.DUEFOLD_FRONTIER.presets[take.share].methods.pair.across)} / ${commas(c.informative)}</b> qualifying pairs have one customer on the list and one off it.${q.slots===q.tied?' Everyone in the tie fits.':''}</div>
+        <details><summary>Which pairs count towards the score?</summary>
         <p>${commas(R.status.observed)} usable outcomes, ${R.events} crossings. Of ${commas(R.n-R.status.observed)} unknowns, ${R.status.missing} had no filing in time, ${R.status.invalid} were invalid and ${R.status.reused} overlapped with earlier targets.</p>
-        <p>${commas(c.pairs)} exact ties in total. ${commas(c.unknown)} pairs had missing outcomes, ${commas(c.neither)} had neither cross and ${commas(c.both)} had both cross. Only the remaining pairs distinguish the two choices.</p>
+        <p>We started with ${commas(c.pairs)} pairs. At least one outcome was missing in ${commas(c.unknown)}. Neither customer reached 25% in ${commas(c.neither)} pairs and both did in ${commas(c.both)}. We call the remaining pairs informative.</p>
         <p>We resampled companies within each rate 2,000 times. Removing the entire 0% group gives ${percent(bands.without_zero.percent)}. Giving each informative rate equal weight gives ${percent(R.sensitivity.equal_bands)}.</p></details>
        </section>
        <section class="chapter"><div class="tag">02 &nbsp; / &nbsp; The actual shortlist</div>
-        <div class="section-head"><h2>Spend ${q.reviews} checks</h2><div class="segmented">${[5,10,20].map(p=>`<button data-share="${p}" aria-pressed="${take.share==p}">${p}%</button>`).join('')}</div></div>
-        <p>Sort by latest late share. At <b>${q.boundary}%</b>, ${q.tied} firms tie for ${q.slots} places. Let the model decide only those places.</p>
+        <div class="section-head"><h2>Review ${q.reviews} companies</h2><div class="segmented">${[5,10,20].map(p=>`<button data-share="${p}" aria-pressed="${take.share==p}">${p}%</button>`).join('')}</div></div>
+        <p>Start with the highest late payment rates. At <b>${q.boundary}%</b>, ${q.tied} firms tie for ${q.slots} places. Let the model decide only those places.</p>
         <p class="fine cutoff-score"><strong>${percent(atLine.wins.pair*100/atLine.counts.informative)} correct</strong> across ${commas(atLine.counts.informative)} informative pairs at ${q.boundary}% late.${take.share==='10'?` The 95% interval spans ${bands.boundary.interval.map(n).join('–')}%.`:''} </p>
         <div class="reckoning"><div><small>Fixed tie order</small><b>${q.methods.last.hits}</b> found</div><span>→</span><div><small>Model tie-break</small><b>${q.methods.pair.hits}</b> found</div></div>
-        <p><strong>${q.swaps} places changed. ${amount===0?'No change in total finds.':change(q.methods.pair.hits,q.methods.last.hits)+' documented crossing'+(Math.abs(amount)===1?'':'s')+'.'}</strong> ${q.swaps?`The model added ${q.added.hits} known crossings and dropped ${q.removed.hits}.`:'Everyone tied at the cutoff fits.'}</p>
-        <p class="fine">Random order at the cutoff would find ${n(q.random_tie_hits)} overall on average. Allow for missing outcomes in swapped places and the difference ranges from ${signed(q.unknown_bounds[0])} to ${signed(q.unknown_bounds[1])}.</p>
+        <p><strong>${q.swaps} places changed. ${amount===0?'The total stayed the same.':change(q.methods.pair.hits,q.methods.last.hits)+' documented crossing'+(Math.abs(amount)===1?'':'s')+'.'}</strong> ${q.swaps?`The model added ${q.added.hits} known crossings and dropped ${q.removed.hits}.`:'Everyone tied at the cutoff fits.'}</p>
+        <p class="fine">A random draw would average ${n(q.random_tie_hits)} cases overall. With missing reports, the difference from the fixed order could range from ${signed(q.unknown_bounds[0])} to ${signed(q.unknown_bounds[1])}.</p>
         ${auditLine(q)}
         <details><summary>Compare all six methods</summary><div class="table-wrap"><table class="data-table"><thead><tr><th>Method</th><th>Pairs</th><th>Found</th><th>Unknown</th><th>Tie-only finds</th></tr></thead><tbody>${lines}</tbody></table></div>
-        <p>“Tie-only finds” gives each method the same places at the cutoff, leaving all higher rates in. At 337 checks the recent average falls from 91 finds with the full list to 84 when it can only break ties.</p><p>“Pairs” measures ordering over all informative ties. An equal latest rate cancels from the linear score difference. History weights are shared across rates. The original blend can learn interactions, yet scored just 53.5% in the 20% tie, against 71.0% across rates. At 337 checks it found 87 using the whole list, one more than fixed order.</p></details>
+        <p>For “Tie-only finds”, each method fills the last places. Everyone above the cutoff stays. With 337 checks, the recent average found 91 cases when it could rank everyone and 84 when it could only break the tie.</p><p>“Pairs” shows how often each method ranked the right customer first across all informative ties. In a linear model, equal rates cancel when we subtract the scores. The pair model gives each history feature the same weight at every rate. The original blend can learn interactions, yet scored just 53.5% in the 20% tie, against 71.0% across rates. At 337 checks it found 87 using the whole list, one more than fixed order.</p></details>
         <button class="textbutton" data-audit>Give all six the same places →</button>
        </section>
       </div>
@@ -226,22 +226,22 @@
        <div class="chapters">
         <div><p>Both groups reported <b>0% late</b>. How many tracked companies reached 25% in a later period?</p>
          ${ratesFig([['Earlier ≥25%',s.rate,`${s.hits} of ${s.tracked} tracked`],['None visible',t.rate,`${t.hits} of ${t.tracked} tracked`]], 'Later crossing rates among firms reporting zero')}
-         <p class="fine">${s.unknown} and ${t.unknown} outcomes are unknown. Including all unknowns as below or above the line gives ${s.bounds.map(n).join('–')}% and ${t.bounds.map(n).join('–')}%. A reported zero may reflect rounding or a reporting change.</p>
+         <p class="fine">We lack follow-ups for ${s.unknown} companies in the first group and ${t.unknown} in the second. If none or all of them crossed, the resulting ranges would be ${s.bounds.map(n).join('–')}% and ${t.bounds.map(n).join('–')}%, respectively. A reported zero may reflect rounding or a reporting change.</p>
         </div>
         <div>
-         <p>Keep the ${take.share}% budget. Move all <b>${s.n} zero reporters with a prior crossing</b> to the front, removing the last ${s.n} firms from the original list.</p>
+         <p>Keep the ${take.share}% budget. Move the <b>${s.n} companies that reported zero after an earlier crossing</b> to the front. The last ${s.n} companies drop off the list.</p>
          <div class="ledgerDelta"><strong>${signed(alt.delta)}</strong><div><b>${base.hits} → ${adj.hits} found in ${base.n} checks</b><span>${s.hits} added · ${alt.removed.hits} displaced · ${adj.unknown} untracked on the new list</span></div></div>
-         <p class="fine">Try another date. This change helped on some dates and hurt on others. With missing outcomes the difference here could be ${signed(alt.bounds[0])} to ${signed(alt.bounds[1])}.</p>
+         <p class="fine">Try another date to see when this rule helped or hurt. Depending on the missing reports, the difference here could range from ${signed(alt.bounds[0])} to ${signed(alt.bounds[1])}.</p>
         </div>
        </div>
        <div class="mini-grid">${Object.keys(zero).map(d=>`<button data-close="${d}" class="jumpdate" aria-pressed="${take.close===d}">${minute(d)} <strong>${signed(zero[d].swaps[take.share].delta)}</strong></button>`).join('')}</div>
-       <p class="fine">Change in documented crossings at ${take.share}% capacity. Latest share with a fixed tie order is the reference. Follow-up is 350 days for December 2025 and 450 days for the three earlier closes.</p>
+       <p class="fine">Change in documented crossings at ${take.share}% capacity. We compare against the latest rate with a fixed tie order. Follow-up is 350 days for December 2025 and 450 days for the three earlier closes.</p>
       </section>
       ${window.cutoffAudit.render(take.share)}
       <details class="more"><summary>Study design, data and limitations</summary>
-      <p>Training used ${commas(R.train_pairs)} within-rate contrasts from decisions through December 2022. A regularised logistic model learned to rank differences in the histories. Input features exclude names and identifiers. The output orders two customers, without assigning a default probability.</p>
-      <p>The first qualifying period starts 1–200 days after 31 December 2025. We accepted reports filed within 350 days and withheld reused targets. The earlier backtest is separate. This is one later date from the same UK snapshot. The pair score evaluates ordering conditional on one crossing. It is not the chance of finding a crossing by making a call.</p>
-      <p>Self-reports may change. The 25% threshold is illustrative. A follow-up can differ for reasons unrelated to creditworthiness. A review cannot establish that a call prevented a delay. Check the source, contracted terms and your own invoices.</p>
+      <p>We trained a regularised logistic model on ${commas(R.train_pairs)} pairs from review dates through December 2022. Each pair had the same late rate. The model compares payment histories without using names or IDs. Its score ranks customers and does not estimate the chance of default.</p>
+      <p>We used the first period starting 1–200 days after 31 December 2025. We allowed 350 days for filing and excluded outcomes used in the earlier backtest. Both studies use the same UK export. We scored pairs only when we knew both outcomes and exactly one customer reached 25%. That score cannot tell you how often a call will uncover a problem.</p>
+      <p>Companies can amend their reports. A change in the figures may have little to do with creditworthiness. We chose 25% for this exercise. The filings cannot show whether a call would have prevented a delay. Check the original report, your contract and your invoices.</p>
       <p><a href="../README.md">Study notes and credits</a> · <a href="https://check-payment-practices.service.gov.uk/export/" target="_blank" rel="noopener noreferrer">UK public data ↗</a></p></details>
       <div class="under"><button class="textbutton" data-view="call">← Try another call</button><button class="textbutton" data-view="evidence">Earlier backtest →</button></div>`;
     window.cutoffAudit.mount();
