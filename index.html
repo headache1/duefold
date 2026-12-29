@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Duefold — Two customers. One call.</title>
-  <meta name="description" content="Offline historical UK payment-practices workbench for supplier renewal checks under a fixed review budget.">
+  <meta name="description" content="Use UK payment reports to choose which customer to call before renewing terms. Compare your choice with the model’s and see what happened next.">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSJub25lIj4KICA8c3R5bGU+CiAgICAubSB7IGZpbGw6ICMxQjQzN0E7IH0KICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgLm0geyBmaWxsOiAjRjRGM0VFOyB9CiAgICB9CiAgPC9zdHlsZT4KICA8cGF0aCBjbGFzcz0ibSIgZD0iTTQgNUgxNVYyN0g0WiIvPgogIDxwYXRoIGNsYXNzPSJtIiBkPSJNMTkgNUwyOCAxNEgxOVoiLz4KICA8cGF0aCBjbGFzcz0ibSIgZD0iTTE5IDE4SDI4VjI3SDE5WiIvPgo8L3N2Zz4K" type="image/svg+xml">
   <style>:root {
   /* Palette: UK commercial clearing ledger & statutory filing sheets */
@@ -2334,7 +2334,7 @@ button:disabled {cursor:default}
   <main id="main" class="workspace">
     <section id="nodata" class="nodata-panel" hidden>
       <h1>Filing data unavailable</h1>
-      <p>Load <code>report.js</code> before <code>app.js</code> to inspect the historical UK payment-practices replay offline.</p>
+      <p>Load <code>report.js</code> before <code>app.js</code> to run Duefold offline.</p>
     </section>
 
     <div id="app" hidden>
@@ -2375,7 +2375,7 @@ button:disabled {cursor:default}
                   </optgroup>
                 </select>
 
-                <div class="quick-diffs" aria-label="Quick disagreement filters">
+                <div class="quick-diffs" aria-label="Companies chosen by only one method">
                   <button type="button" class="chip-btn" data-quick-scope="new" aria-pressed="false">Blend only</button>
                   <button type="button" class="chip-btn" data-quick-scope="dropped" aria-pressed="false">Latest only</button>
                 </div>
@@ -2403,7 +2403,7 @@ button:disabled {cursor:default}
             </div>
           </aside>
 
-          <article id="dossier" class="dossier-pane" aria-label="Selected company dossier"></article>
+          <article id="dossier" class="dossier-pane" aria-label="Selected company details"></article>
         </div>
       </section>
 
@@ -2422,15 +2422,15 @@ button:disabled {cursor:default}
         <span class="brand-word">Duefold</span>
       </a>
       <p class="footer-legal">
-        Historical company-level UK payment-practices exercise. Not a credit rating, investment recommendation, or invoice-level forecast.
+        This exercise uses historical UK company reports. It offers no credit rating, investment advice or forecast for an individual invoice.
         Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>.
       </p>
     </div>
   <details id="methods" style="padding:16px"><summary>Research notes and attribution</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-width:90ch"># Duefold | Research notes and reproducibility
 
-A supplier has time to review 337 customers before renewing payment terms. The supplier starts with the customers who reported the highest share of late payments. That leaves 94 tied for the last 34 places. Can their payment histories help decide whom to call?
+A supplier has time to review 337 customers before renewing payment terms. The 303 customers who reported more than 20% of payments late make the list first. Another 94 reported exactly 20% and tie for the last 34 places. Can their payment histories help decide whom to call?
 
-We compared pairs of customers who reported the same late share. When just one later reported at least 25% of payments late, the model ranked that customer first **68.5%** of the time. Among customers tied for the last places, that figure fell to **51.5%**. A fixed tie order caught 86 such cases in 337 checks. The model caught 85.
+We paired customers who reported the same percentage of late payments. When we knew both outcomes and only one customer later reported at least 25% late, the model ranked that customer first **68.5%** of the time. Among customers tied for the last places, that figure fell to **51.5%**. A fixed tie order caught 86 such cases in 337 checks. The model caught 85.
 
 [Watch the 85-second demo](media/Duefold.mp4) · [Open the replay after extraction](web/index.html) · [Go directly to the cutoff audit](web/index.html#audit) · [Check the audit method](CUTOFF.md)
 
@@ -2484,13 +2484,13 @@ Each method gets 337 checks. *Found* counts selected companies with a documented
 
 In the original comparison, four methods could rank the whole cohort. After the test, we also let each method fill only the remaining places at the cutoff. The last column shows what happened under that restriction.
 
-At a 10% review budget, **303** companies ranked above the cutoff. Another **94** reported 20% late and tied for the last **34** places. Replacing the fixed order with the pairwise model replaced 21 names on the list. Four documented crossings came in and five went out.
+At a 10% review budget, **303** companies ranked above the cutoff. Another **94** reported 20% late and tied for the last **34** places. Switching from the fixed order to the pairwise model changed 21 names on the list. Four documented crossings came in and five went out.
 
 Some of the companies that changed places had no usable follow-up. Depending on their outcomes, the difference could range from −2 to +1 cases. We cannot conclude that the model made the list worse. A random draw within the tie would find 84.04 crossings on average across the whole list.
 
 At 5% capacity, both the fixed order and the model found 41 cases. At 20%, the list had room for every company tied at the cutoff, so both found 141.
 
-The original blend ranked the most pairs correctly, but the recent average found the most crossings in 337 checks. On pairs, the pairwise model led the recent average by just 0.37 percentage points (95% interval −2.13 to +2.98). These results give no clear reason to favour one method across budgets.
+The original blend ranked the most pairs correctly, but the recent average found the most crossings in 337 checks. Across informative pairs, the pairwise model led the recent average by 0.37 percentage points (95% interval −2.13 to +2.98). These results give no clear reason to favour one method across budgets.
 
 ## What the last 34 places can change
 
@@ -2498,7 +2498,7 @@ The original blend ranked the most pairs correctly, but the recent average found
 
 The model selected 10 companies that later crossed, 20 that stayed below the threshold and 4 with unknown outcomes. It left out 15 that crossed, 40 that stayed below and 5 with unknown outcomes.
 
-Pair the selected companies that crossed with the unselected ones that stayed below, then count the reverse combination. That gives **10 × 40 + 20 × 15 = 700** pairs. We identified those 700 pairs from the model’s own list, so they cannot serve as an independent test set.
+Each of the 10 selected companies that crossed pairs with 40 unselected companies that stayed below 25%. The other 20 selected companies with known outcomes each pair with 15 unselected companies that crossed. That gives **10 × 40 + 20 × 15 = 700** pairs. We identified those 700 pairs from the model’s own list, so they cannot serve as an independent test set.
 
 The model beat the half-credit baseline by 6,318 points overall (23,358 − 17,040). The entire 20% group contributed just **23** of those points (773 − 750). Almost all the model’s advantage came from groups where the order could make no difference to this list.
 
@@ -2531,7 +2531,7 @@ The estimated change at the cutoff went in opposite directions in June and Decem
 
 Of 435 companies reporting 0% late, 64 had previously reported at least 25% late in the history we could see. Among companies with a follow-up, **29 of 55** in that group crossed again. Among those with no visible earlier crossing, **15 of 288** crossed.
 
-We lacked outcomes for 9 companies in the first group and 83 in the second. Suppose none of the missing companies in the first group crossed and all the missing companies in the second did. Even then, the counts would be 29/64 versus 98/371. Rounding, changes in reporting, missing records and common ownership could all contribute to the difference. A reported zero alone cannot establish that every invoice was paid on time.
+We lacked outcomes for 9 companies in the first group and 83 in the second. Suppose none of those 9 crossed and all 83 did. Even then, the counts would be 29/64 versus 98/371. Rounding, changes in reporting, missing records and common ownership could all contribute to the difference. A reported zero alone cannot establish that every invoice was paid on time.
 
 We noticed this pattern after looking at the outcomes. We gave priority to companies that reported zero after an earlier crossing. For each one we added, we removed the lowest-ranked remaining company from the latest-rate list. At a 10% budget, the changes in documented crossings were **+1, +2, −9, +9** across the four dates from June 2024 to December 2025. In 2025, the rule found nine fewer cases in June and nine more in December. December had a shorter follow-up. Before giving a company priority on that basis, a supplier could ask what changed between reports and check whether its own ledger shows the same change.
 
@@ -2541,7 +2541,7 @@ The earlier test prompted the question about ties. We used a new decision date a
 
 We kept the original history and eligibility rules. The first reporting period had to start 1–200 days after the decision. The snapshot allowed 350 days of follow-up, through 16 December 2026. If the report ID or the combination of company and period end matched an outcome from the earlier test, we marked the outcome unknown. We never substituted a later report or pooled these results with the earlier 450-day study.
 
-We used the original training dates and features, adding the prior average late share, frequency of earlier crossings, number of prior reports and annual change. We standardised the features using training companies with known outcomes. For each crossing, we drew up to eight distinct non-crossing companies at random from the same date and late-share group. With seed 2718 this produced 23,176 pairs.
+We kept the original training dates and features. We added the average late rate in earlier reports, how often the company had crossed, how many reports we had and the year-on-year change when available. We standardised the features using training companies with known outcomes. For each crossing, we drew up to eight distinct non-crossing companies at random from the same date and late-share group. With seed 2718 this produced 23,176 pairs.
 
 For each pair we took the difference between the two feature vectors, then reversed the order and the label. We fitted logistic regression with L2 regularisation, C=0.01 and no intercept. We use the scores only to choose which customer to call first. They do not estimate probabilities.
 
@@ -2576,7 +2576,7 @@ To calculate the late share, divide the number of payments that missed the agree
 - **Decision dates.** For 30 Jun 2024, 31 Dec 2024 and 30 Jun 2025, we used only reports whose periods had ended and whose filings had arrived by that date. For each company number and period end, we kept the latest filing. If two arrived on the same day, we kept the higher report ID. This approximates the effect of amendments. The export cannot show exactly which version a supplier saw at the time.
 - **Eligibility.** We worked backwards through two to four consecutive reports. The latest period had to end within the preceding 240 days, with a late share below 25%. Each period had to last 150–210 days inclusive, begin 1–31 days after the previous period ended and be filed on or after its end date. We required valid percentages, payment bands totalling 100 within two percentage points and average payment times of 0–365 days. We stopped at the first invalid report or break in the sequence. Missing history gives no assurance about payment behaviour.
 - **Outcome.** We took the first reported period starting 1–200 days after the decision and filed within 450 days of it. If the first candidate was invalid or none qualified, we recorded an unknown outcome. We counted a crossing when at least 25% of payments due were late. The time to the next period varies, and a missing filing can change which period we observe.
-- **Training.** We used known outcomes only for cohorts whose 450 days of follow-up had elapsed by the training date. Features covered report timing, late share, payment bands, days to pay, contractual terms, financing, e-invoicing and changes between reports. We excluded company identifiers, names, narrative fields and future outcomes. We coded missing numeric terms as −1, capped terms at 365 and counted only explicit True flags as yes.
+- **Training.** We trained only on known outcomes from cohorts whose 450 days of follow-up had elapsed by the training date. Features covered report timing, late share, payment bands, days to pay, contractual terms, financing, e-invoicing and changes between reports. We excluded company identifiers, names, narrative fields and future outcomes. We coded missing numeric terms as −1, capped terms at 365 and counted only explicit True flags as yes.
 - **Model selection.** In three forward checks from Dec 2021 to Dec 2022, the initial blend found 338 crossings and the latest-rate rule found 356. A revision during development raised the blend’s count to 354. See [all development results](results/development.json). We then fixed the specification and trained once on 21,817 observations through the Dec 2022 decision, including 2,897 crossings. We made no updates using test outcomes between dates.
 - **Blend.** Half the score comes from a prior with log odds of −3.9 + 0.16 times the latest percentage. A quarter comes from a boosted tree model whose prediction cannot fall as the latest percentage rises, holding other features fixed. The remaining quarter averages two other boosted models and standardised logistic regression. We used the score to rank customers. It has no probability calibration.
 - **List size.** We multiplied the budget fraction by the number of eligible companies and rounded up. A stable hash of the company number broke ties without using outcomes.
@@ -2585,7 +2585,7 @@ To calculate the late share, divide the number of payments that missed the agree
 
 The blend puts half its weight on the same latest rate we used as a benchmark. Its other terms draw on several reports. Many companies tied at the cutoff, which was 21%, 21% and 20% on the three dates. We cannot isolate which feature earned a particular company a place. Of the blend’s 1,000 checks, 606 ended below the threshold and 100 had unknown outcomes. The list missed 562 documented crossings.
 
-To check how much it mattered that some companies appeared in both training and testing, we divided companies into five groups. We left each group out of training in turn and scored only that group. Combining those predictions gave 296 crossings at the same budget. All five fits shared the same development decisions.
+Did the models benefit from seeing some of the same companies in training and testing? To check, we divided the companies into five groups. We left each group out of training in turn and scored only that group. Combining those predictions gave 296 crossings at the same budget. All five fits shared the same development decisions.
 
 The “Blend only” and “Latest only” controls count places separately on each date. After scoring, we kept the rankings fixed and checked three other ways the results might change.
 
@@ -2605,7 +2605,7 @@ Companies report their own figures and may amend or omit filings. The large comp
 
 A supplier can use the replay to see which customers a model would flag before committing working capital to new terms. A false alarm could lead a supplier to shorten a buyer’s terms unfairly. A missed warning could leave the supplier short of cash. Before changing terms, check the original filing dates, disputed invoices, contract and ledger.
 
-We assign the same cost to every review. The exercise covers no trades or asset returns, so trading fees and slippage do not enter the calculation.
+We assign the same cost to every review. The exercise involves no trades, so trading fees and slippage do not enter the calculation.
 
 ## Rebuild and verify
 
@@ -2625,7 +2625,7 @@ uv run --frozen python -m duefold.package
 
 We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scikit-learn 1.7.2 and SciPy 1.18.1. Training limits each thread pool to one thread. A change in line endings or a platform difference in floating-point arithmetic can cause a digest mismatch. Keep the original locked file and the fixed data snapshot. Investigate any differences before reporting a match.
 
-**To run individual stages**, use a scratch copy because these commands overwrite generated files. Run them in order.
+**Run individual stages.** Work in a separate copy. These commands overwrite generated files and must run in order.
 
 - `python -m duefold.evaluate dev`
 - `python -m duefold.evaluate test`
@@ -2658,26 +2658,26 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
   var PAGE_SIZE = 25;
   var METHODS = [
     { key: 'rank', label: 'Original blend', note: 'Recent rate, boosted trees and logistic regression' },
-    { key: 'lastRank', label: 'Latest late share', note: 'Highest latest figure first' },
+    { key: 'lastRank', label: 'Latest late share', note: 'Highest reported late rate first' },
     { key: 'meanRank', label: 'Recent average', note: 'Average of up to four reports' },
-    { key: 'trendRank', label: 'Recent trend', note: 'Allows for the recent direction' },
+    { key: 'trendRank', label: 'Recent trend', note: 'Latest rate plus half the recent change' },
     { key: 'logitRank', label: 'Logistic regression', note: 'Simpler statistical model' }
   ];
 
   var RULES_COPY = [
-    'Eligibility requires 2–4 consecutive usable reports filed by the cut-off date, with the latest showing under 25% of payments due paid late.',
-    'The follow-up outcome is the first reported period starting 1–200 days after the cut-off, filed within 450 days. Reaching 25% or more counts as a crossing (an illustrative one-in-four scenario, not a statutory default).',
-    'Missing or invalid follow-ups remain untracked and are never counted as improvement.',
-    'Rankings are frozen and evaluated at equal slot counts; ties break by a fixed company-number hash that never sees outcomes.',
-    'Full study details and reproducibility steps live in the <a href="#methods">project README</a>.'
+    'We used 2–4 consecutive reports available by the review date. To qualify, a company had to report fewer than 25% of payments late in its latest filing.',
+    'We looked for the first period starting 1–200 days after the review date and allowed 450 days for filing. We counted a crossing when at least 25% of payments due were late. That threshold has no legal significance.',
+    'If the next report was missing or invalid, we marked the outcome unknown.',
+    'We fixed the rankings before checking outcomes. Each method gets the same number of checks. A fixed hash of the company number breaks ties.',
+    'See the <a href="#methods">study notes</a> for the methods and steps to reproduce the results.'
   ];
 
   var LIMITS_COPY = [
-    'Company-wide self-reported filings cover six-month aggregates and may be amended later; they cannot forecast an individual supplier or invoice.',
-    'Only large businesses required to report under UK rules appear; many smaller customers are absent.',
-    '“Late” is relative to each company’s agreed terms — a long contractual term can be met on time and still strain cash flow.',
-    'Only the available public export snapshot is replayed; historical patterns can stop holding.',
-    'This is an educational historical review tool — not a credit rating, investment recommendation, or distress probability.'
+    'Companies report six months of payments at a time and can amend their figures. These totals cannot tell you when a particular invoice will be paid.',
+    'UK reporting rules cover large businesses. Many smaller customers are missing.',
+    '“Late” depends on the agreed deadline. A customer can pay on time under a long contract term and still strain your cash flow.',
+    'We used one public export. Patterns in these reports may change.',
+    'This exercise offers no credit rating, investment advice or estimate of financial distress.'
   ];
 
   function $(id) { return document.getElementById(id); }
@@ -2809,13 +2809,13 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
     if (!last) return 'No earlier filing';
     if (h.length < 2) return pct(last.late) + ' late in latest filing';
     var prev = h[h.length - 2], diff = last.late - prev.late;
-    if (Math.abs(diff) < 1) return 'Flat vs ' + pct(prev.late) + ' prior';
+    if (Math.abs(diff) < 1) return 'Unchanged at ' + pct(prev.late);
     return (diff > 0 ? 'Up from ' : 'Down from ') + pct(prev.late);
   }
 
   function findingText(row) {
     var h = historyOf(row), last = latestOf(row);
-    if (!last) return 'No prior statutory report is available for this cut-off date.';
+    if (!last) return 'No earlier filing was available on this date.';
     var text = 'For the period ending ' + fmtDate(last.end) + ', ' + pct(last.late) +
       ' of payments due missed the agreed deadline';
     if (h.length > 1) {
@@ -2823,7 +2823,7 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
       text += (last.late === prev.late ? ', unchanged from the previous period' :
         ', ' + (last.late > prev.late ? 'up' : 'down') + ' from ' + pct(prev.late) + ' in the previous period');
     }
-    text += '. Payments made took ' + fig(last.days) + ' days on average.';
+    text += '. The company took ' + fig(last.days) + ' days on average to pay.';
     if (typeof last.slow === 'number') text += ' ' + pct(last.slow) + ' took over 60 days.';
     return text;
   }
@@ -2834,8 +2834,8 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
     if (h.length > 1) {
       var prev = h[h.length - 2];
       if (last.late - prev.late >= 3) {
-        list.push('Your reported late share rose from ' + pct(prev.late) + ' to ' + pct(last.late) +
-          '. Has anything changed in how supplier invoices are approved or scheduled?');
+        list.push('The share of payments you reported late rose from ' + pct(prev.late) + ' to ' + pct(last.late) +
+          '. Have you changed how you approve invoices or schedule payments?');
       }
       if (last.days - prev.days >= 3) {
         list.push('Average time to pay rose from ' + fig(prev.days) + ' to ' + fig(last.days) +
@@ -2843,12 +2843,12 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
       }
       var lates = h.map(function (x) { return x.late; });
       if (Math.max.apply(null, lates) - Math.min.apply(null, lates) >= 15) {
-        list.push('Reported late shares varied widely across recent periods. Are specific seasons or invoice types held longer?');
+        list.push('Your late payment rate has varied widely. Do delays cluster at certain times of year or affect certain types of invoices?');
       }
     }
     if (last.slow >= 5) list.push(pct(last.slow) + ' of paid invoices took over 60 days. Would ours fall into that group, and why?');
     if (last.late >= 15) list.push('What typically delays an invoice past its agreed due date, and who can resolve a hold quickly?');
-    list.push('Can you confirm in writing the payment term, the start date for counting days, and required invoice fields?');
+    list.push('Can you confirm in writing when the payment period starts, how long it lasts and what details you need on our invoices?');
     list.push('Do these company-wide filings reflect how smaller suppliers like us are paid?');
     return list.slice(0, 4);
   }
@@ -2867,8 +2867,8 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
     });
     lines.push('', 'Questions before renewal');
     renewalQuestions(row).forEach(function (q) { lines.push('- ' + q); });
-    lines.push('', 'Customer response:', 'Our ledger experience:', 'Next step and owner:', '',
-      'Company-wide self-reported filings only. Not a credit rating, investment view, or invoice forecast.',
+    lines.push('', 'Customer response:', 'What our ledger shows:', 'Next step and owner:', '',
+      'This note uses company-wide reports. It offers no credit rating, investment advice or forecast for an individual invoice.',
       'Contains public sector information licensed under the Open Government Licence v3.0.');
     return lines.join('\n');
   }
@@ -2935,7 +2935,7 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
             var c = r.outcome.late >= LIMIT;
             flags += '<span class="row-flag ' + (c ? 'is-crossed' : 'is-below') + '">Later ' + pct(r.outcome.late) + (c ? ' · ≥25%' : ' · <25%') + '</span>';
           } else {
-            flags += '<span class="row-flag is-untracked">Later not tracked</span>';
+            flags += '<span class="row-flag is-untracked">No follow-up</span>';
           }
         }
         html += '<li><button type="button" class="ledger-row" data-id="' + esc(r.id) + '"' + (r.id === current ? ' aria-current="true"' : '') + '>' +
@@ -3041,20 +3041,20 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
         '<button type="button" class="btn-subtle" id="reveal-inline">Hide outcome</button></div>';
     }
     return '<div class="outcome-strip is-untracked"><div class="outcome-copy">' +
-      '<p class="outcome-headline">Not tracked — outcome unknown</p>' +
-      '<p class="outcome-detail">No usable first follow-up period was filed within 450 days. Untracked never means payment improved.</p></div>' +
+      '<p class="outcome-headline">Outcome unknown</p>' +
+      '<p class="outcome-detail">We found no usable first report within 450 days. We cannot tell whether payments improved.</p></div>' +
       '<button type="button" class="btn-subtle" id="reveal-inline">Hide outcome</button></div>';
   }
 
   function comparisonVerdictHtml(row, k) {
     var earlier = historyOf(row).slice(0, -1);
     var breaches = earlier.filter(function (p) { return p.late >= LIMIT; }).length;
-    var lead = row.rank <= k && row.lastRank > k ? 'The blend adds this check while latest late share leaves it out.'
-      : row.rank > k && row.lastRank <= k ? 'Latest late share picks this check while the blend leaves it out.'
-      : row.rank <= k ? 'Both The original blend and latest late share include this check.'
-      : 'Both The original blend and latest late share leave this check outside the budget.';
+    var lead = row.rank <= k && row.lastRank > k ? 'The blend selects this company. The latest-rate rule leaves it out.'
+      : row.rank > k && row.lastRank <= k ? 'The latest-rate rule selects this company. The blend leaves it out.'
+      : row.rank <= k ? 'Both the blend and the latest-rate rule select this company.'
+      : 'Neither the blend nor the latest-rate rule selects this company.';
     return '<p class="comparison-verdict"><strong>' + esc(lead) + '</strong> Blend #' + num(row.rank) + ' vs Latest share #' + num(row.lastRank) +
-      '. ' + num(breaches) + ' of ' + num(earlier.length) + ' earlier displayed filings were at or above 25% (historical context, not a causal explanation).</p>';
+      '. ' + num(breaches) + ' of ' + num(earlier.length) + ' earlier reports shown here reached 25%. These figures alone cannot explain the ranking.</p>';
   }
 
   function rankTableHtml(row, k, total) {
@@ -3104,7 +3104,7 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
     var isEdited = Object.prototype.hasOwnProperty.call(state.notes, noteKey);
     var noteText = isEdited ? state.notes[noteKey] : defaultNote(row);
 
-    var chartDesc = 'Reported share of invoices paid past agreed terms for ' + row.name + ': ' +
+    var chartDesc = 'Percentage of payments due that missed the deadline for ' + row.name + ': ' +
       h.map(function (p) { return fmtDate(p.end) + ', ' + pct(p.late); }).join('; ') + '.' +
       (isRevealed() ? (row.outcome ? ' Follow-up period: ' + pct(row.outcome.late) + '.' : ' Follow-up result not tracked.') : ' Follow-up period hidden.');
 
@@ -3128,7 +3128,7 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
       '</div>' +
 
       '<section class="dossier-section" aria-label="Payment history">' +
-        '<div class="section-head"><h2>Payment history</h2><p class="section-hint">Share of payments due that missed agreed terms, by invoice count</p></div>' +
+        '<div class="section-head"><h2>Payment history</h2><p class="section-hint">Percentage of payments due that missed the deadline, by count</p></div>' +
         '<figure data-picture class="fold-figure" role="img" aria-label="' + esc(chartDesc) + '"><div class="chart-host" id="history-chart"></div></figure>' +
         outcomeStripHtml(row) +
         '<details class="filings-disclosure"><summary>View original UK filings (' + num(h.length) + ' reports)</summary>' +
@@ -3138,25 +3138,25 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
       '</section>' +
 
       '<section class="dossier-section" aria-label="Ranking comparison">' +
-        '<div class="section-head"><h2>How the five rankings place this company</h2><p class="section-hint">Lower rank comes first · identical ' + num(k) + '-company budget</p></div>' +
+        '<div class="section-head"><h2>How the five rankings place this company</h2><p class="section-hint">Rank 1 comes first · same ' + num(k) + '-company budget</p></div>' +
         comparisonVerdictHtml(row, k) + rankTableHtml(row, k, total) +
-        '<p class="section-hint">Original blend ranking signal: <span class="tabular">' + (typeof row.score === 'number' ? row.score.toFixed(3) : '–') + '</span> (0–1 ordering scale; higher moves up). Not a calibrated probability or credit rating.</p>' +
+        '<p class="section-hint">Blend score: <span class="tabular">' + (typeof row.score === 'number' ? row.score.toFixed(3) : '–') + '</span> on a scale of 0 to 1. Higher scores come first. The score gives no probability or credit rating.</p>' +
       '</section>' +
 
       '<section class="dossier-section" aria-label="Renewal preparation"><div class="action-grid">' +
         '<div><div class="section-head"><h2>Ask before you renew</h2></div><p class="ask-lead">' + esc(qs[0]) + '</p>' +
           (qs.length > 1 ? '<ul class="ask-list">' + qs.slice(1).map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' : '') +
-          '<p class="section-hint hint-spaced">Prompts are rule-based checks from the filings, not explanations of model weights.</p></div>' +
-        '<div class="cash-box"><div class="section-head"><h2>Working-capital delay check</h2></div>' +
+          '<p class="section-hint hint-spaced">Simple rules pick these questions from the filings. They do not explain the model’s ranking.</p></div>' +
+        '<div class="cash-box"><div class="section-head"><h2>How much cash would a delay tie up?</h2></div>' +
           '<p class="cash-ground">Latest filing: ' + esc(fig(last && last.days)) + ' avg days · ' + esc(pct(last && last.slow)) + ' over 60 days</p>' +
-          '<p class="section-hint">Fictional illustration only — assumes steady sales with every receipt delayed equally. Independent of the filing.</p>' +
+          '<p class="section-hint">Try a fictional example with steady sales and the same delay on every payment. The calculation uses only the figures you enter.</p>' +
           '<div class="cash-controls">' +
             '<div class="cash-field"><div class="cash-field-top"><label for="cash-sales">Sales every 30 days</label><div class="preset-row">' +
               '<button type="button" class="preset-btn" data-preset-sales="3000">£3k</button>' +
               '<button type="button" class="preset-btn" data-preset-sales="15000">£15k</button>' +
               '<button type="button" class="preset-btn" data-preset-sales="60000">£60k</button></div></div>' +
               '<div class="num-input-wrap"><span class="num-prefix" aria-hidden="true">£</span><input type="number" id="cash-sales" min="0" step="any" value="' + esc(state.cashSales) + '"></div></div>' +
-            '<div class="cash-field"><div class="cash-field-top"><label for="cash-days">Extra payment wait</label><div class="preset-row">' +
+            '<div class="cash-field"><div class="cash-field-top"><label for="cash-days">Extra days to pay</label><div class="preset-row">' +
               '<button type="button" class="preset-btn" data-preset-days="7">7d</button>' +
               '<button type="button" class="preset-btn" data-preset-days="14">14d</button>' +
               '<button type="button" class="preset-btn" data-preset-days="30">30d</button></div></div>' +
@@ -3167,7 +3167,7 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
       '</div></section>' +
 
       '<section class="dossier-section" aria-label="Renewal review note">' +
-        '<div class="section-head"><h2><label for="review-note">Renewal review note</label></h2><p class="section-hint">Use fictional notes only. Kept in memory until reload. Outcomes are never appended.</p></div>' +
+        '<div class="section-head"><h2><label for="review-note">Renewal review note</label></h2><p class="section-hint">Use fictional details only. Reloading clears your notes. The note leaves out later outcomes.</p></div>' +
         '<textarea id="review-note" class="note-textarea" spellcheck="false">' + esc(noteText) + '</textarea>' +
         '<div class="note-actions"><button type="button" class="btn-primary" id="copy-note">Copy note</button>' +
           '<button type="button" class="btn-subtle" id="export-note">Export .txt</button>' +
@@ -3258,23 +3258,23 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
     }).join('');
 
     var honesty = state.share === 0.1 && ci
-      ? '<div class="honesty-callout"><strong>No clear advantage over sorting by latest late share.</strong> At the primary 10% budget, recall difference was ' +
+      ? '<div class="honesty-callout"><strong>The blend showed no clear advantage over the latest rate.</strong> At the 10% budget, the difference in recall was ' +
         (comp.recall_gain_pp >= 0 ? '+' : '') + comp.recall_gain_pp.toFixed(2) + ' percentage points (95% firm-clustered bootstrap interval: ' +
         ci[0].toFixed(2) + ' to ' + (ci[1] >= 0 ? '+' : '') + ci[1].toFixed(2) + ' pp' +
-        (ext ? '; unknown-outcome extremes: ' + ext[0] + ' to +' + ext[1] + ' cases' : '') +
-        '). Logistic regression led in total hits, driven by December 2024 rather than every date.</div>'
+        (ext ? ', range allowing for missing outcomes ' + ext[0] + ' to +' + ext[1] + ' cases' : '') +
+        '). Logistic regression found the most cases overall. Its lead came entirely from December 2024.</div>'
       : '<div class="honesty-callout"><strong>Secondary budget comparison (' + Math.round(state.share * 100) + '%).</strong> The primary evaluation used a 10% review budget.</div>';
 
     return '<section class="ev-section" aria-label="Pooled three-date results">' +
       '<div class="section-head"><h2>Across all three cut-off dates · ' + num(total.slots) + ' checks per method</h2>' +
       '<p class="section-hint">' + num(total.decisions) + ' company-date decisions' + (comp.companies ? ' across ' + num(comp.companies) + ' distinct companies' : '') + '</p></div>' +
-      '<p class="ev-lead">The original blend and latest late share agreed on ' + num(total.shared) + ' of ' + num(total.slots) +
-        ' checks. Uniform random selection would expect ' + esc(fig(total.random, 2)) + ' of ' + num(total.events) +
-        ' known crossings; ' + num(total.unknown) + ' company-dates lacked a usable follow-up.</p>' +
+      '<p class="ev-lead">The blend and the latest-rate rule agreed on ' + num(total.shared) + ' of ' + num(total.slots) +
+        ' checks. A random draw would find an average of ' + esc(fig(total.random, 2)) + ' of ' + num(total.events) +
+        ' known crossings. ' + num(total.unknown) + ' reviews lacked a usable follow-up.</p>' +
       '<div class="table-wrap"><table class="data-table"><caption>Equal capacity on every date · companies may recur across dates</caption>' +
       '<thead><tr><th scope="col">Method</th><th scope="col">Found</th><th scope="col">Recall</th><th scope="col">Untracked in list</th><th scope="col">No earlier ≥25% (found / checked)</th></tr></thead>' +
       '<tbody>' + trs + '</tbody></table></div>' +
-      '<p class="section-hint hint-spaced">The final column isolates companies below 25% in every displayed prior filing (' + num(total.fresh) + ' observed crossings total). Higher counts can reflect more slots spent on that subgroup.</p>' +
+      '<p class="section-hint hint-spaced">The last column counts companies below 25% in every earlier filing shown (' + num(total.fresh) + ' observed crossings total). A method can find more of these cases simply by checking more companies in this group.</p>' +
       honesty + '</section>';
   }
 
@@ -3293,9 +3293,9 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
           '<div class="excl-seg-high" style="width:' + (x.already_high / universe * 100).toFixed(2) + '%"></div>' +
           '<div class="excl-seg-withhold" style="width:' + (withheld / universe * 100).toFixed(2) + '%"></div></div>' +
         '<div class="excl-breakdown">' +
-          '<div class="excl-item"><div class="excl-label"><span class="excl-swatch excl-seg-eligible"></span>Eligible in this desk</div><div class="excl-num">' + num(eligible) + '</div><p class="excl-desc">2–4 consecutive usable filings and latest late share below 25%.</p></div>' +
-          '<div class="excl-item"><div class="excl-label"><span class="excl-swatch excl-seg-high"></span>Already ≥25% late</div><div class="excl-num">' + num(x.already_high) + '</div><p class="excl-desc">Review separately; outside the early-warning transition question.</p></div>' +
-          '<div class="excl-item"><div class="excl-label"><span class="excl-swatch excl-seg-withhold"></span>Withhold judgement</div><div class="excl-num">' + num(withheld) + '</div><p class="excl-desc">' + num(x.absent_or_stale) + ' absent or stale, ' + num(x.short_or_irregular) + ' short or irregular. Request an update before comparing.</p></div>' +
+          '<div class="excl-item"><div class="excl-label"><span class="excl-swatch excl-seg-eligible"></span>Eligible for review</div><div class="excl-num">' + num(eligible) + '</div><p class="excl-desc">2–4 consecutive usable filings and latest late share below 25%.</p></div>' +
+          '<div class="excl-item"><div class="excl-label"><span class="excl-swatch excl-seg-high"></span>Already ≥25% late</div><div class="excl-num">' + num(x.already_high) + '</div><p class="excl-desc">These companies had already reached the threshold at the review date.</p></div>' +
+          '<div class="excl-item"><div class="excl-label"><span class="excl-swatch excl-seg-withhold"></span>Insufficient history</div><div class="excl-num">' + num(withheld) + '</div><p class="excl-desc">' + num(x.absent_or_stale) + ' absent or stale, ' + num(x.short_or_irregular) + ' short or irregular. Request an update before comparing.</p></div>' +
         '</div></figure></section>';
   }
 
@@ -3304,7 +3304,7 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
 
     if (!open) {
       singleHtml = '<section class="ev-section"><div class="sealed-panel"><div><h2>Outcomes for ' + esc(fmtDate(cut().date)) + ' are hidden</h2>' +
-        '<p>Comparison tables use reports filed after the cut-off date. Unfold this date when you are ready to verify how the five methods performed.</p></div>' +
+        '<p>Comparison tables use reports filed after the cut-off date. Select “Reveal outcomes” to compare the five methods.</p></div>' +
         '<button type="button" class="btn-primary" id="reveal-evidence">Reveal ' + esc(fmtCutShort(cut().date)) + ' outcomes</button></div></section>';
     } else {
       var events = 0, unknownTotal = 0;
@@ -3313,8 +3313,8 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
       randomExpected = all.length ? (k * events / all.length) : 0;
       var gap = results[0].hits - results[1].hits;
       var verdict = gap === 0
-        ? 'The original blend and latest late share tied at ' + num(results[0].hits) + ' of ' + num(events) + ' known crossings.'
-        : 'The original blend found ' + num(results[0].hits) + ' of ' + num(events) + ' known crossings — ' + num(Math.abs(gap)) + (gap > 0 ? ' more' : ' fewer') + ' than latest late share.';
+        ? 'The blend and the latest-rate rule tied at ' + num(results[0].hits) + ' of ' + num(events) + ' known crossings.'
+        : 'The original blend found ' + num(results[0].hits) + ' of ' + num(events) + ' known crossings — ' + num(Math.abs(gap)) + (gap > 0 ? ' more' : ' fewer') + ' than the latest-rate rule.';
 
       var dfOnly = all.filter(function (r) { return r.rank <= k && r.lastRank > k; });
       var ltOnly = all.filter(function (r) { return r.lastRank <= k && r.rank > k; });
@@ -3334,9 +3334,9 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
 
       singleHtml = '<section class="ev-section" aria-label="Single-date outcome check">' +
         '<div class="section-head"><h2>' + esc(verdict) + '</h2><button type="button" class="btn-subtle" id="reveal-evidence">Hide outcomes</button></div>' +
-        '<p class="section-hint">“Found” = company under 25% late on ' + esc(fmtDate(cut().date)) + ' whose next qualifying filing reached 25% or more. Each method gets ' + num(k) + ' checks; random selection expects ' + esc(fig(randomExpected, 1)) + '.</p>' +
+        '<p class="section-hint">“Found” counts companies below 25% late on ' + esc(fmtDate(cut().date)) + ' whose next qualifying filing reached 25% or more. Each method gets ' + num(k) + ' checks. A random draw would find an average of ' + esc(fig(randomExpected, 1)) + '.</p>' +
         '<div class="ev-split"><figure data-picture class="bar-picture" role="img" aria-label="' + esc(barDesc) + '"><div id="evidence-bars"></div></figure>' +
-          '<div class="swaps-panel"><h3>What changed at the review line?</h3><p>The original blend and latest late share agreed on ' + num(k - dfOnly.length) + ' checks and differed on ' + num(dfOnly.length) + ' slots each.</p>' +
+          '<div class="swaps-panel"><h3>What changed at the review line?</h3><p>The blend and the latest-rate rule agreed on ' + num(k - dfOnly.length) + ' checks and differed on ' + num(dfOnly.length) + ' slots each.</p>' +
             '<div class="swap-pair">' +
               '<div class="swap-col"><div class="swap-col-head is-ours">Blend only (' + num(dfOnly.length) + ')</div><div class="swap-col-val">' + num(dfHits) + ' found</div><div class="swap-col-meta">' + num(dfUnk) + ' untracked</div></div>' +
               '<div class="swap-col"><div class="swap-col-head">Latest only (' + num(ltOnly.length) + ')</div><div class="swap-col-val">' + num(ltHits) + ' found</div><div class="swap-col-meta">' + num(ltUnk) + ' untracked</div></div>' +
@@ -3347,7 +3347,7 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
         '<div class="table-wrap"><table class="data-table"><caption>' + num(events) + ' known crossings among ' + esc(companiesText(all.length)) + '; ' + num(unknownTotal) + ' untracked</caption>' +
           '<thead><tr><th scope="col">Method</th><th scope="col">Reviewed</th><th scope="col">Found</th><th scope="col">Missed</th><th scope="col">Untracked</th><th scope="col">Found / tracked</th></tr></thead>' +
           '<tbody>' + trs + '</tbody></table></div>' +
-        '<p class="section-hint hint-spaced">Untracked companies consume review slots and are never treated as improved. Known and missed totals cover tracked outcomes only. One cut-off date does not prove future outperformance.</p></section>';
+        '<p class="section-hint hint-spaced">Companies with missing outcomes still take a place. We count cases found and missed only when we know the outcome. Results may differ on another date.</p></section>';
     }
 
     $('panel-evidence').innerHTML =
@@ -3355,14 +3355,14 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
       '<p class="ev-lead">Each of the five methods selects ' + num(k) + ' of ' + num(all.length) + ' eligible companies.</p></header>' +
       singleHtml + (open ? pooledBlockHtml() : '') + exclusionsBlockHtml() +
       '<section class="ev-section" aria-label="Method rules and boundaries"><div class="ref-grid">' +
-        '<div class="ref-col"><h2>How the replay is defined</h2><ul class="ref-list">' + RULES_COPY.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="ref-col"><h2>How we ran the comparison</h2><ul class="ref-list">' + RULES_COPY.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' +
         '<div class="ref-col"><h2>What these figures cannot tell you</h2><ul class="ref-list">' + LIMITS_COPY.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
       '</div></section>' +
       '<section class="ev-section source-block" aria-label="Data source and licence"><h2>Source &amp; Open Government Licence v3.0</h2>' +
         '<p>Statutory payment-practices filings from the UK Department for Business and Trade ' +
         '<a href="https://check-payment-practices.service.gov.uk/" target="_blank" rel="noopener noreferrer">Check payment practices service</a>, ' +
         'reused under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>. ' +
-        (data.asOf ? 'Public export snapshot collected up to ' + esc(fmtDate(data.asOf)) + '. ' : '') + 'No UK government endorsement.</p></section></div>';
+        (data.asOf ? 'Public export through ' + esc(fmtDate(data.asOf)) + '. ' : '') + 'No UK government endorsement.</p></section></div>';
 
     if (open && results) drawEvidenceBars(results, randomExpected);
   }
@@ -3714,17 +3714,17 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
     id('audit-board').innerHTML=`<div class="audit-caption" aria-live="polite"><b>${num(b.above)} places fixed.</b> ${seats} of ${b.ids.length} firms at ${b.rate}% fill the rest.</div>
       <div class="order-head"><span>Tie-break only</span><span>${min===max?min:min+' – '+max} possible</span><span>Found</span><span>Unknown</span><span>Swaps</span></div>
       ${rows}
-      <p class="fine reference-note">${max===min?'Every order gives the same documented total.':`<span class="shade-label">Shaded band · </span>Random tie order finds <b>${lo}–${hi}</b> overall (central 95%). Average ${mean.toFixed(2)}.`} Select a row to audit it.</p>`;
+      <p class="fine reference-note">${max===min?'Every order finds the same number of cases.':`<span class="shade-label">Shaded band · </span>A random draw finds <b>${lo}–${hi}</b> cases overall (central 95%). The average is ${mean.toFixed(2)}.`} Select a row to audit it.</p>`;
     id('audit-copy').innerHTML=`<div class="tag">${methods[chosen]} &nbsp; / &nbsp; ${num(budget)} checks</div>
       <h3>${active.added.length?`${count(active.added,1)} in, ${count(active.dropped,1)} out.`:'No swaps.'}</h3>
-      <p>${active.added.length?`${active.added.length} names change against fixed order. The difference in documented crossings is <b>${sign(active.diff)}</b>. With unknowns resolved either way it could be ${sign(active.bounds[0])} to ${sign(active.bounds[1])}.`:'Every selected company is also on the fixed list.'}</p>
-      <p>Only <b>${num(active.across)} of ${num(result.primary.counts.informative)}</b> informative pairs have one firm in and one out <em>within this tie</em>. ${seats===b.ids.length?'Everyone tied here fits.':`The other pairs cannot distinguish the two sides of this cutoff.`}</p>
-      <p class="fine">Across all ${num(result.n)} budgets against fixed order · ${num(total.ahead)} ahead, ${num(total.equal)} level, ${num(total.behind)} behind. Neighbouring lists overlap.</p>`;
-    id('edge-note').textContent=`The pairwise model earned ${num(excess)} points above half credit within the ${b.rate}% group (${num(group.wins.pair)} of ${num(pairs)}), out of ${num(result.primary.wins.pair-result.primary.counts.informative/2)} excess points across all groups. This counts the whole group, including pairs on the same side of the cutoff.`;
+      <p>${active.added.length?`This method replaces ${active.added.length} ${active.added.length===1?"name":"names"} on the fixed list. It finds <b>${active.diff===0?"the same number of":Math.abs(active.diff)+(active.diff>0?" more":" fewer")}</b> documented ${Math.abs(active.diff)===1?"crossing":"crossings"}. With missing reports, the difference could range from ${sign(active.bounds[0])} to ${sign(active.bounds[1])}.`:'This method selects the same companies as the fixed order.'}</p>
+      <p>Of <b>${num(result.primary.counts.informative)}</b> informative pairs, <b>${num(active.across)}</b> have one company on the list and one off it. ${seats===b.ids.length?'Everyone tied here fits.':`Only companies tied at ${b.rate}% can change places.`}</p>
+      <p class="fine">Across ${num(result.n)} budgets, this method beats the fixed order at ${num(total.ahead)}, ties at ${num(total.equal)} and trails at ${num(total.behind)}. Adjacent lists overlap.</p>`;
+    id('edge-note').textContent=`Giving half a point for each tie sets the baseline. The pair model beat it by ${num(result.primary.wins.pair-result.primary.counts.informative/2)} points overall. In the ${b.rate}% group it scored ${num(group.wins.pair)} out of ${num(pairs)} points, a difference of ${num(excess)} from that group’s baseline. This includes pairs on the same side of the cutoff.`;
     const {draws}=receipt(resultAtBudget);
     const fraction=Number(draws.at_least)/Number(draws.all);
     const display=fraction<.0005?'&lt;0.1':fraction>.9995&&draws.at_least!==draws.all?'&gt;99.9':fmt(100*fraction);
-    id('random-chance').innerHTML=`<strong>${display}%</strong><span>of random draws at this cutoff would find <b>${active.found} or more</b> overall, matching or beating the selected order.<small>Same filings and budget. This only measures sensitivity to tie order.</small></span>`;
+    id('random-chance').innerHTML=`<strong>${display}%</strong><span>of random draws at this cutoff would find <b>${active.found} or more</b> overall, matching or beating the selected order.<small>Only the order changes. The filings and budget stay fixed.</small></span>`;
     const detail=id('changed-names');
     detail.hidden=!active.added.length;
     detail.querySelector('summary').textContent=`Inspect ${active.added.length} additions and ${active.dropped.length} removals · original filings`;
@@ -3746,11 +3746,11 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
       const c=v.comparisons.boundary, m=v.cut.methods;
       return `<tr><th scope="row">${day}</th><td>${v.cut.slots} of ${v.cut.tied}</td><td>${fmt(c.pair)}% → ${fmt(c.varying)}%</td><td>${c.interval.map(fmt).join(' to ')}</td><td>${m.pair.hits} → ${m.varying.hits}</td></tr>`;
     }).join('');
-    return `<details class="explain-fit"><summary>What if history mattered differently at each late share?</summary>
-      <p>Matching cancels the direct latest-rate term. The linear model uses one set of weights for the remaining differences. The original blend includes boosted trees that can use interactions. It scored 71.0% across informative pairs, but 53.5% within the 20% tie. At 337 checks it found 87 by reordering the whole list and 85 when restricted to the same 34 places.</p>
-      <p>We tested this explanation separately on two earlier dates. Using identical training pairs, we let the history weights change with the latest percentage. Each arrow runs from shared to varying weights. Both 10% cutoffs fell at 21% late.</p>
-      <div class="table-wrap" role="region" tabindex="0" aria-label="Interaction test results"><table class="data-table"><thead><tr><th>Earlier date</th><th>Places</th><th>Cutoff pairs correct</th><th>95% change (pp)</th><th>Found overall</th></tr></thead><tbody>${checks}</tbody></table></div>
-      <p>Both intervals include zero. There is no clear rescue from this interaction. These are retrospective 450-day checks on the same export, with 2,000 paired company resamples per date. December 2025 predictions stayed frozen.</p></details>`;
+    return `<details class="explain-fit"><summary>Should payment history carry more weight at some rates?</summary>
+      <p>When we subtract two linear scores, equal late rates cancel out. The model gives payment history the same weight at every rate. The original blend includes boosted trees that can use interactions. It scored 71.0% across informative pairs, but 53.5% within the 20% tie. At 337 checks it found 87 by reordering the whole list and 85 when restricted to the same 34 places.</p>
+      <p>On two earlier dates we trained both versions on the same pairs. Each arrow shows the result with fixed weights first, then with weights that vary by late rate. Both 10% cutoffs fell at 21% late.</p>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Interaction test results"><table class="data-table"><thead><tr><th>Earlier date</th><th>Places</th><th>Cutoff pairs correct</th><th>95% interval for change (pp)</th><th>Found overall</th></tr></thead><tbody>${checks}</tbody></table></div>
+      <p>The change went in opposite directions on the two dates. Both intervals include zero. We used the same export with 450 days of follow-up and 2,000 paired bootstrap samples of companies per date. We left the December 2025 predictions unchanged.</p></details>`;
   }
 
   function render(share) {
@@ -3763,7 +3763,7 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
       <div class="receipt-row"><div id="random-chance"></div><button class="textbutton" id="receipt" type="button">Save audit · JSON ↓</button></div>
       <details id="changed-names"><summary>Inspect the swaps</summary><div class="table-wrap moved" role="region" aria-label="Changed companies" tabindex="0"><table class="data-table"><thead><tr><th>Customer</th><th>Change</th><th>Latest filing</th><th>Later filing</th></tr></thead><tbody id="changed-rows"></tbody></table></div></details>
       ${checkWeights()}
-      <details><summary>How to read the range and the pairs</summary><p>Hold every higher late share fixed. The full scale runs from the fewest to the most documented crossings possible by changing this tie alone. The band uses exact hypergeometric quantiles for a uniform draw without replacement. It describes random orders at one budget. It cannot establish future performance. Unknowns take places and add no documented finds.</p><p id="edge-note"></p><p>Save an audit to check the swaps, missing-outcome bounds and exact number of random subsets meeting this total. With the source package run <code>python -m duefold.receipt FILE.json</code>, replacing FILE.json with your download. The file contains public company numbers and the selected policy only, with no personal notes.</p><p>The exact budget here is local to this audit. The controls in section 02 reset it when you change the main budget.</p></details>
+      <details><summary>How to read the range and the pairs</summary><p>Everyone above the cutoff stays on the list. The scale shows how few or how many crossings you could find by changing the tie order alone. The shaded band covers the central 95% of random draws without replacement, using exact hypergeometric quantiles. It applies to this budget and these filings. A company with no follow-up still takes a place and adds nothing to the documented count.</p><p id="edge-note"></p><p>Save an audit to check the swaps, the range for missing outcomes and how many draws match or beat this total. From the source folder, run <code>python -m duefold.receipt FILE.json</code>, replacing FILE.json with your download. The file includes public company numbers and your chosen method. It leaves out personal notes.</p><p>Changing the budget here affects only this audit. Choosing a budget in section 02 resets this one.</p></details>
     </section>`;
   }
   function mount() {
@@ -3820,12 +3820,12 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
     const tied = win===null?'Follow-up incomplete':win==='both'?'Both reached 25%':win==='neither'?'Both stayed below 25%':null;
     const line = tied || (a===win ? 'You found the crossing.' : 'The other customer crossed.');
     const detail = list.map((c,i)=>`${label[i]} ${c.outcome?c.outcome.late+'%':'unknown'}`).join(' · ');
-    let text = tied?'This pair gives no winner. It stays in the audit.':m===win?'The model chose the company that later reached 25%.':'The model missed this one.';
+    let text = tied?'We keep this pair in the record, but it does not count towards your score.':m===win?'The model chose the company that later reached 25%.':'The model missed this one.';
     if (m===null) text='The model could not separate these two.';
     if(take.guided) text += [
-      ' Both averaged 16 days. Average days can hide a missed deadline when terms differ.',
-      ' A reported zero can follow years of late payments. Check what changed before extending terms.',
-      ' This time the model picked B. A single case cannot tell us whether a new ranking improves the list.'
+      ' Both averaged 16 days. Whether that counts as late depends on the agreed deadline.',
+      ' A company reporting 0% late today may have missed deadlines before. Check what changed before extending terms.',
+      ' This time the model picked B. To judge the ranking, look at the whole list.'
     ][take.step];
     return `<div class="receipt" tabindex="-1" id="call-result" role="status">
       <div class="tag">Later filings &nbsp; / &nbsp; ${detail}</div><h2>${line}</h2>
@@ -3843,7 +3843,7 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
       if(typeof winner!=='number')return;
       scored++; mine+=Number(a===winner); ai+=modelChoice(cs)===null?0.5:Number(modelChoice(cs)===winner);
     });
-    return `${seen} tried · ${scored} with one known crossing and one known non-crossing · You ${mine} / Model ${ai}. Guided cases excluded. Practice only.`;
+    return `${seen} tried · ${scored} with both outcomes known and one crossing · You ${mine} / Model ${ai}. Guided cases excluded. Practice only.`;
   }
   function decision() {
     const list=companies(), done=take.answers.has(number());
@@ -3852,7 +3852,7 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
     panel.innerHTML=`<div class="intro">
       <div><div class="tag">UK supplier review &nbsp; / &nbsp; 31 Dec 2025</div>
       <h1>Two customers. <em>One call.</em></h1></div>
-      <p>Before renewing terms, you can call one customer. Both reported <b>${rate}%</b> of payments past agreed terms${same?` and <b>${last(list[0]).days} days</b> to pay on average`:''}. Who will reach <b>25%</b> in a later filing?</p>
+      <p>You have time for one call before renewing terms. Both customers missed the deadline on <b>${rate}%</b> of payments due${same?`. Both took <b>${last(list[0]).days} days</b> on average to pay`:''}. Who will report at least <b>25%</b> late next time?</p>
       </div>
       <div class="casebar">
        <div class="segmented"><button data-action="guided" aria-pressed="${take.guided}">Guided cases</button><button data-action="blind" aria-pressed="${!take.guided}">Full draw</button></div>
@@ -3867,13 +3867,13 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
         <div class="firms">${list.map((c,i)=>`<div>${glyph(i)}<div><strong>${esc(c.name)}</strong><span>${last(c).days} days to pay · ${date(last(c).end)}</span></div></div>`).join('')}</div>
        </div>
        <aside class="callside">${done?outcomeText(list):`<div class="tag">Your decision &nbsp; / &nbsp; 1 slot</div>
-        <h2 id="choose" tabindex="-1">Who gets the call?</h2><p>Pick first. Then compare your choice with the model and the later filings.</p>
+        <h2 id="choose" tabindex="-1">Who gets the call?</h2><p>Pick a customer to see who the model chose and what both reported next.</p>
         ${list.map((c,i)=>`<button class="choice co${i}" data-pick="${i}">${glyph(i)}<strong>${esc(c.name)}</strong><span>→</span></button>`).join('')}
-        <div class="fine">Either, both or neither may cross. Some reports have no usable follow-up.</div>`}</aside>
+        <div class="fine">Both customers could reach 25%, or neither might. Some follow-ups are missing.</div>`}</aside>
       </div>
       <div class="under">
        <details><summary>Inspect the public filings</summary>
-        <p>Each point is a reporting period, usually six months. Period ends can differ. External reports need an internet connection.</p>
+        <p>Each point is a reporting period, usually six months. The dates may differ between companies. You’ll need internet access to open the filings.</p>
         <div class="filings">${list.map((c,i)=>`<div><b>${label[i]} · ${esc(c.name)}</b>${c.history.map(link).join('')}${done?(c.outcome?`<strong>Later period</strong>${link(c.outcome)}`:`<span>Untracked · ${c.status}</span>`):''}</div>`).join('')}</div>
        </details>
        ${take.guided?'<button class="textbutton" data-action="study">Explore the full study →</button>':`<form id="jump"><label for="serial">Pair number</label> <input id="serial" type="number" min="1" max="${deck.length}" required value="${take.index+1}"> <button>Go</button></form>`}
@@ -3968,7 +3968,7 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
       return {changed:a!==b, row:`<tr><th scope="row">${esc(c.name)} <a href="https://check-payment-practices.service.gov.uk/report/${last(c).report}" target="_blank" rel="noopener noreferrer" aria-label="Latest filing for ${esc(c.name)}">↗</a></th><td>${status}</td><td>${c.outcome?link(c.outcome):'Unknown'}</td></tr>`};
     });
     return `<details><summary>Inspect ${q.tied} companies at ${q.boundary}% late</summary>
-    <p>Changes appear first. Each order uses exactly ${q.slots} of these places. “Outside” means neither method selected the company.</p>
+    <p>Companies that changed places appear first. Each method selects ${q.slots} companies. “Outside” means neither method selected the company.</p>
     <div class="table-wrap moved" tabindex="0" role="region" aria-label="Companies tied at the cutoff"><table class="data-table"><thead><tr><th>Customer</th><th>Model</th><th>Later period end</th></tr></thead>
     <tbody>${entries.sort((a,b)=>Number(b.changed)-Number(a.changed)).map(e=>e.row).join('')}</tbody></table></div></details>`;
   }
@@ -3981,30 +3981,30 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
     const names={pair:'Pairwise model',last:'Latest share',model:'Original blend',logit:'Logistic regression',mean:'Recent average',trend:'Recent trend'};
     const lines=Object.entries(names).map(([m,name])=>`<tr><th scope="row">${name}<small>${m==='pair'||m==='last'?'Tie-break at cutoff only':'Ranks full cohort'}</small></th><td>${percent(r[m])}</td><td>${q.methods[m].hits}</td><td>${q.methods[m].unknown}</td><td>${window.DUEFOLD_FRONTIER.presets[take.share].methods[m].hits}</td></tr>`).join('');
     study.innerHTML=`<div class="intro"><div><div class="tag">31 Dec 2025 · 350 days &nbsp; / &nbsp; ${commas(R.n)} companies</div>
-      <h1>Where the signal <em>fades.</em></h1></div>
-      <p>History helped separate customers with the same late share. Most of that edge disappeared exactly where the review list filled up.</p></div>
+      <h1>Who makes <em>the list?</em></h1></div>
+      <p>Payment history helped break ties overall. At the 10% cutoff, the model barely beat chance.</p></div>
       <div class="chapters">
        <section class="chapter"><div class="tag">01 &nbsp; / &nbsp; The matched test</div>
         <h2>Which customer crossed?</h2>
-        <p>Of ${commas(c.informative)} same-rate pairs with exactly one documented crossing and both outcomes known, the model put that customer first ${commas(primary.wins.pair)} times.</p>
+        <p>In ${commas(c.informative)} pairs, both customers reported the same late rate and only one later reached 25%. The model ranked that customer first ${commas(primary.wins.pair)} times.</p>
         ${ratesFig([['All tied rates',r.pair,commas(c.informative)+' pairs'],['0–14% late',bands.low.percent,commas(bands.low.n)+' pairs'],['15–24% late',bands.high.percent,commas(bands.high.n)+' pairs']], 'Share of informative pairs ranked correctly')}
-        <p class="fine">50% means a coin flip. Overall 95% interval ${primary.interval.map(n).join('–')}%. In the 15–24% band it spans ${bands.high.interval.map(n).join('–')}%. Companies recur across pairs.</p>
-        <div class="pair-count"><b>${commas(window.DUEFOLD_FRONTIER.presets[take.share].methods.pair.across)} / ${commas(c.informative)}</b> informative pairs straddle the model’s last place. ${q.slots===q.tied?'Everyone in the tie fits.':'One customer made the list and the other missed it.'}</div>
-        <details><summary>Who counted and who did not?</summary>
+        <p class="fine">A coin flip would average 50%. The overall 95% interval is ${primary.interval.map(n).join('–')}%. In the 15–24% band it spans ${bands.high.interval.map(n).join('–')}%. Companies can appear in many pairs.</p>
+        <div class="pair-count"><b>${commas(window.DUEFOLD_FRONTIER.presets[take.share].methods.pair.across)} / ${commas(c.informative)}</b> qualifying pairs have one customer on the list and one off it.${q.slots===q.tied?' Everyone in the tie fits.':''}</div>
+        <details><summary>Which pairs count towards the score?</summary>
         <p>${commas(R.status.observed)} usable outcomes, ${R.events} crossings. Of ${commas(R.n-R.status.observed)} unknowns, ${R.status.missing} had no filing in time, ${R.status.invalid} were invalid and ${R.status.reused} overlapped with earlier targets.</p>
-        <p>${commas(c.pairs)} exact ties in total. ${commas(c.unknown)} pairs had missing outcomes, ${commas(c.neither)} had neither cross and ${commas(c.both)} had both cross. Only the remaining pairs distinguish the two choices.</p>
+        <p>We started with ${commas(c.pairs)} pairs. At least one outcome was missing in ${commas(c.unknown)}. Neither customer reached 25% in ${commas(c.neither)} pairs and both did in ${commas(c.both)}. We call the remaining pairs informative.</p>
         <p>We resampled companies within each rate 2,000 times. Removing the entire 0% group gives ${percent(bands.without_zero.percent)}. Giving each informative rate equal weight gives ${percent(R.sensitivity.equal_bands)}.</p></details>
        </section>
        <section class="chapter"><div class="tag">02 &nbsp; / &nbsp; The actual shortlist</div>
-        <div class="section-head"><h2>Spend ${q.reviews} checks</h2><div class="segmented">${[5,10,20].map(p=>`<button data-share="${p}" aria-pressed="${take.share==p}">${p}%</button>`).join('')}</div></div>
-        <p>Sort by latest late share. At <b>${q.boundary}%</b>, ${q.tied} firms tie for ${q.slots} places. Let the model decide only those places.</p>
+        <div class="section-head"><h2>Review ${q.reviews} companies</h2><div class="segmented">${[5,10,20].map(p=>`<button data-share="${p}" aria-pressed="${take.share==p}">${p}%</button>`).join('')}</div></div>
+        <p>Start with the highest late payment rates. At <b>${q.boundary}%</b>, ${q.tied} firms tie for ${q.slots} places. Let the model decide only those places.</p>
         <p class="fine cutoff-score"><strong>${percent(atLine.wins.pair*100/atLine.counts.informative)} correct</strong> across ${commas(atLine.counts.informative)} informative pairs at ${q.boundary}% late.${take.share==='10'?` The 95% interval spans ${bands.boundary.interval.map(n).join('–')}%.`:''} </p>
         <div class="reckoning"><div><small>Fixed tie order</small><b>${q.methods.last.hits}</b> found</div><span>→</span><div><small>Model tie-break</small><b>${q.methods.pair.hits}</b> found</div></div>
-        <p><strong>${q.swaps} places changed. ${amount===0?'No change in total finds.':change(q.methods.pair.hits,q.methods.last.hits)+' documented crossing'+(Math.abs(amount)===1?'':'s')+'.'}</strong> ${q.swaps?`The model added ${q.added.hits} known crossings and dropped ${q.removed.hits}.`:'Everyone tied at the cutoff fits.'}</p>
-        <p class="fine">Random order at the cutoff would find ${n(q.random_tie_hits)} overall on average. Allow for missing outcomes in swapped places and the difference ranges from ${signed(q.unknown_bounds[0])} to ${signed(q.unknown_bounds[1])}.</p>
+        <p><strong>${q.swaps} places changed. ${amount===0?'The total stayed the same.':change(q.methods.pair.hits,q.methods.last.hits)+' documented crossing'+(Math.abs(amount)===1?'':'s')+'.'}</strong> ${q.swaps?`The model added ${q.added.hits} known crossings and dropped ${q.removed.hits}.`:'Everyone tied at the cutoff fits.'}</p>
+        <p class="fine">A random draw would average ${n(q.random_tie_hits)} cases overall. With missing reports, the difference from the fixed order could range from ${signed(q.unknown_bounds[0])} to ${signed(q.unknown_bounds[1])}.</p>
         ${auditLine(q)}
         <details><summary>Compare all six methods</summary><div class="table-wrap"><table class="data-table"><thead><tr><th>Method</th><th>Pairs</th><th>Found</th><th>Unknown</th><th>Tie-only finds</th></tr></thead><tbody>${lines}</tbody></table></div>
-        <p>“Tie-only finds” gives each method the same places at the cutoff, leaving all higher rates in. At 337 checks the recent average falls from 91 finds with the full list to 84 when it can only break ties.</p><p>“Pairs” measures ordering over all informative ties. An equal latest rate cancels from the linear score difference. History weights are shared across rates. The original blend can learn interactions, yet scored just 53.5% in the 20% tie, against 71.0% across rates. At 337 checks it found 87 using the whole list, one more than fixed order.</p></details>
+        <p>For “Tie-only finds”, each method fills the last places. Everyone above the cutoff stays. With 337 checks, the recent average found 91 cases when it could rank everyone and 84 when it could only break the tie.</p><p>“Pairs” shows how often each method ranked the right customer first across all informative ties. In a linear model, equal rates cancel when we subtract the scores. The pair model gives each history feature the same weight at every rate. The original blend can learn interactions, yet scored just 53.5% in the 20% tie, against 71.0% across rates. At 337 checks it found 87 using the whole list, one more than fixed order.</p></details>
         <button class="textbutton" data-audit>Give all six the same places →</button>
        </section>
       </div>
@@ -4015,22 +4015,22 @@ We verified the release on Windows x86-64 with Python 3.12.13, NumPy 2.2.6, scik
        <div class="chapters">
         <div><p>Both groups reported <b>0% late</b>. How many tracked companies reached 25% in a later period?</p>
          ${ratesFig([['Earlier ≥25%',s.rate,`${s.hits} of ${s.tracked} tracked`],['None visible',t.rate,`${t.hits} of ${t.tracked} tracked`]], 'Later crossing rates among firms reporting zero')}
-         <p class="fine">${s.unknown} and ${t.unknown} outcomes are unknown. Including all unknowns as below or above the line gives ${s.bounds.map(n).join('–')}% and ${t.bounds.map(n).join('–')}%. A reported zero may reflect rounding or a reporting change.</p>
+         <p class="fine">We lack follow-ups for ${s.unknown} companies in the first group and ${t.unknown} in the second. If none or all of them crossed, the resulting ranges would be ${s.bounds.map(n).join('–')}% and ${t.bounds.map(n).join('–')}%, respectively. A reported zero may reflect rounding or a reporting change.</p>
         </div>
         <div>
-         <p>Keep the ${take.share}% budget. Move all <b>${s.n} zero reporters with a prior crossing</b> to the front, removing the last ${s.n} firms from the original list.</p>
+         <p>Keep the ${take.share}% budget. Move the <b>${s.n} companies that reported zero after an earlier crossing</b> to the front. The last ${s.n} companies drop off the list.</p>
          <div class="ledgerDelta"><strong>${signed(alt.delta)}</strong><div><b>${base.hits} → ${adj.hits} found in ${base.n} checks</b><span>${s.hits} added · ${alt.removed.hits} displaced · ${adj.unknown} untracked on the new list</span></div></div>
-         <p class="fine">Try another date. This change helped on some dates and hurt on others. With missing outcomes the difference here could be ${signed(alt.bounds[0])} to ${signed(alt.bounds[1])}.</p>
+         <p class="fine">Try another date to see when this rule helped or hurt. Depending on the missing reports, the difference here could range from ${signed(alt.bounds[0])} to ${signed(alt.bounds[1])}.</p>
         </div>
        </div>
        <div class="mini-grid">${Object.keys(zero).map(d=>`<button data-close="${d}" class="jumpdate" aria-pressed="${take.close===d}">${minute(d)} <strong>${signed(zero[d].swaps[take.share].delta)}</strong></button>`).join('')}</div>
-       <p class="fine">Change in documented crossings at ${take.share}% capacity. Latest share with a fixed tie order is the reference. Follow-up is 350 days for December 2025 and 450 days for the three earlier closes.</p>
+       <p class="fine">Change in documented crossings at ${take.share}% capacity. We compare against the latest rate with a fixed tie order. Follow-up is 350 days for December 2025 and 450 days for the three earlier closes.</p>
       </section>
       ${window.cutoffAudit.render(take.share)}
       <details class="more"><summary>Study design, data and limitations</summary>
-      <p>Training used ${commas(R.train_pairs)} within-rate contrasts from decisions through December 2022. A regularised logistic model learned to rank differences in the histories. Input features exclude names and identifiers. The output orders two customers, without assigning a default probability.</p>
-      <p>The first qualifying period starts 1–200 days after 31 December 2025. We accepted reports filed within 350 days and withheld reused targets. The earlier backtest is separate. This is one later date from the same UK snapshot. The pair score evaluates ordering conditional on one crossing. It is not the chance of finding a crossing by making a call.</p>
-      <p>Self-reports may change. The 25% threshold is illustrative. A follow-up can differ for reasons unrelated to creditworthiness. A review cannot establish that a call prevented a delay. Check the source, contracted terms and your own invoices.</p>
+      <p>We trained a regularised logistic model on ${commas(R.train_pairs)} pairs from review dates through December 2022. Each pair had the same late rate. The model compares payment histories without using names or IDs. Its score ranks customers and does not estimate the chance of default.</p>
+      <p>We used the first period starting 1–200 days after 31 December 2025. We allowed 350 days for filing and excluded outcomes used in the earlier backtest. Both studies use the same UK export. We scored pairs only when we knew both outcomes and exactly one customer reached 25%. That score cannot tell you how often a call will uncover a problem.</p>
+      <p>Companies can amend their reports. A change in the figures may have little to do with creditworthiness. We chose 25% for this exercise. The filings cannot show whether a call would have prevented a delay. Check the original report, your contract and your invoices.</p>
       <p><a href="#methods">Study notes and credits</a> · <a href="https://check-payment-practices.service.gov.uk/export/" target="_blank" rel="noopener noreferrer">UK public data ↗</a></p></details>
       <div class="under"><button class="textbutton" data-view="call">← Try another call</button><button class="textbutton" data-view="evidence">Earlier backtest →</button></div>`;
     window.cutoffAudit.mount();
